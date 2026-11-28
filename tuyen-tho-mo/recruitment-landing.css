@@ -176,3 +176,15 @@ html:root .home-v6 #home-field-topics-title{
   .home-field-topics .home-field__grid{gap:0}
   .home-field-topic>summary{min-height:56px}
 }
+
+
+.home-watch-apply{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 20px;
+  border-block-start:1px solid var(--home-rule);margin-block-start:clamp(10px,2vw,24px);padding-block-start:10px;
+}
+.home-watch-apply p{margin:0;color:var(--d-sub);font-size:.88rem}
+html:root .home-v6 .home-watch-apply>a{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 13px;border:1px solid var(--d-mark);
+  border-radius:5px;color:var(--d-strong);font-size:.88rem;font-weight:760;
+}
+html:root .home-v6 .home-watch-apply>a:hover{background:var(--d-mark);color:#1d211c}
