@@ -92,7 +92,7 @@ assert(!/home-editor-reading|home-real-reads|home-article-shortcut|6 bài cần 
 assert.equal((home.match(/data-home-pin=/g)||[]).length, 3);
 assert(home.includes('Hỗ trợ 7,5 triệu đồng trong thời gian học'));
 assert(home.includes('20–25 triệu/tháng') && home.includes('khi hoàn thành định mức lao động'));
-assert(home.includes('id="landing-apply-frame"') && home.includes('?nhung=1#dang-ky'));
+assert(home.includes('id="landing-apply-frame"') && home.includes('?nhung=1"') && !home.includes('?nhung=1#dang-ky'));
 for (const slug of ['phong-su','tin-nganh-than','cam-nang-nghe-mo','chon-kcn-hay-lam-mo']) {
   assert(fs.existsSync(path.join(root,slug,'index.html')), `Keep the original archive: /${slug}/`);
 }

@@ -62,7 +62,7 @@ assert.match(html, /class="tl-mobile-contact__journey" href="#dang-ky"/, "Mobile
 assert.match(html, /href="#dang-ky" data-pin-apply/, "Reel dialog has a visible path to sign-up");
 assert.match(html, /href="#thuc-te" data-pin-next/, "The last Reel can continue to the video library");
 assert.match(html, /class="landing-apply__line">[\s\S]*?data-form-fallback/, 'Provide a visible full-page form fallback above the embed');
-assert.match(html, /id="landing-apply-frame" src="\/viec-lam\/cong-nhan-mo-ham-lo-quang-ninh\/\?nhung=1#dang-ky"/);
+assert.match(html, /id="landing-apply-frame" src="\/viec-lam\/cong-nhan-mo-ham-lo-quang-ninh\/\?nhung=1"/, "The iframe must not scroll the homepage as it loads; the top-level CTA retains its anchor");
 assert.match(editorial, /html:root \.home-v6\{background:var\(--d-bg\)!important;color:var\(--d-ink\)!important\}/, 'The dark canvas must back transparent sections');
 assert.match(editorial, /\.home-province-reels__intro\{color:var\(--d-sub\)!important\}/, 'Style the late-mounted province story introduction alongside the heading');
 
