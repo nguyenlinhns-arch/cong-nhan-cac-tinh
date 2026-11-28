@@ -111,7 +111,8 @@ for(const [route,{rel,html}] of pages){
   const next=hidden.has(route)?retired:publicLinks(route==='/'?editHome(html):html,route);
   if(route==='/'){
     assert(next.includes('id="landing-apply-frame"')&&next.includes('?nhung=1"'));
-    assert(next.includes('data-context="home-after-reels"')&&next.includes('href="#dang-ky"'));
+    assert(next.includes('class="header-cta" href="#dang-ky"')&&next.includes('href="#dang-ky" data-pin-apply'));
+    assert(!next.includes('data-context="home-after-reels"'));
     assert(!next.includes('home-library__card--latest')&&!next.includes('TIN NGÀNH THAN CHỌN LỌC'));
   }
   save(rel,html,next);
