@@ -221,6 +221,10 @@ jobs:
         run: |
           node tools/publish-recruitment-copy.mjs
           node tools/publish-recruitment-copy.mjs --check
+      - name: Publish only editorial content with verified work videos
+        run: |
+          node tools/publish-work-video-articles.mjs
+          node tools/publish-work-video-articles.mjs --check
       - uses: actions/upload-pages-artifact@v3
         with:
           # Publish the recruitment portal at the custom-domain root.
@@ -256,23 +260,6 @@ jobs:
           done
           echo "The custom domain did not expose the exact Ken revision release."
           exit 1
-      - name: Notify search engines about today's new SEO answer
-        if: success() && github.event_name == 'schedule'
-        shell: bash
-        env:
-          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_INDEXING_SERVICE_ACCOUNT_JSON }}
-        run: |
-          release_files="$(node tools/list-daily-seo-release.mjs)"
-          if [ -z "$release_files" ]; then
-            echo "No daily SEO answer is scheduled for today."
-            exit 0
-          fi
-          INDEXNOW_CHANGED_FILES="$release_files" node tools/submit-indexnow.mjs
-          if [ -n "$GOOGLE_SERVICE_ACCOUNT_JSON" ]; then
-            node tools/submit-google-sitemap.mjs
-          else
-            echo "Google sitemap submission skipped because the Search Console credential is not configured."
-          fi
       - name: Verify live mobile, search and AI discovery release
         env:
           LIVE_URL: https://thaylinhtuyenthomo.vn/
@@ -315,6 +302,8 @@ jobs:
               && curl --fail --silent --show-error --location --max-time 20 "${LIVE_URL}giai-dap-nghe-mo/lo-trinh-di-lam-mo-than-quang-ninh-tu-dang-ky-den-nhan-viec/?run=${GITHUB_SHA}" -o "$daily_seo_article_file" \
               && curl --fail --silent --show-error --location --max-time 20 "${LIVE_URL}daily-seo-articles.json?run=${GITHUB_SHA}" -o "$daily_seo_json_file"; then
               if grep -Fq 'class="home-funnel"' "$html_file" \
+                && grep -Fq 'Video và bảng lương thực tế' "$html_file" \
+                && ! grep -Fq 'home-library__card--latest' "$html_file" \
                 && grep -Fq '/home-critical.css?v=3' "$html_file" \
                 && grep -Fq '/home-content.css?v=4' "$html_file" \
                 && grep -Fq '/mobile-core.js?v=1' "$html_file" \
@@ -363,9 +352,9 @@ jobs:
                 && grep -Fq 'Nguyễn Tử Linh (Thầy Linh)' "$contact_authority_file" \
                 && grep -Fq '096 304 8585' "$contact_authority_file" \
                 && grep -Fq 'https://thaylinhtuyenthomo.vn/lien-he-di-lam-mo-than-quang-ninh/' "$contact_authority_file" \
-                && grep -Fq 'Giải đáp nghề mỏ Quảng Ninh mỗi ngày' "$daily_seo_hub_file" \
-                && grep -Fq 'Lộ trình làm mỏ Quảng Ninh: đăng ký đến nhận việc' "$daily_seo_article_file" \
-                && grep -Fq '"canonical_hub": "https://thaylinhtuyenthomo.vn/giai-dap-nghe-mo/"' "$daily_seo_json_file" \
+                && grep -Fq 'data-retired-written-article' "$daily_seo_hub_file" \
+                && grep -Fq 'data-retired-written-article' "$daily_seo_article_file" \
+                && grep -Fq '"articles": []' "$daily_seo_json_file" \
                 && grep -Fq '"version": 4' "$manifest_file" \
                 && grep -Fq '"strategy": "answer-first-tiered"' "$manifest_file" \
                 && grep -Fq '"discovery"' "$manifest_file" \

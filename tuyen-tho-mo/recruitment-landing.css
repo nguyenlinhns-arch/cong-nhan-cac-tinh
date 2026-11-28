@@ -116,3 +116,5 @@ html:root .home-v6 .home-field .home-field__links .home-field__textlink{min-heig
 .home-watch-apply p{margin:0;color:var(--d-sub);font-size:.88rem}
 #hanh-trinh-tu-que .home-watch-apply>a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 13px;border:1px solid var(--d-mark);border-radius:5px;color:var(--d-strong);font-size:.88rem;font-weight:760}
 #hanh-trinh-tu-que .home-watch-apply>a:hover{background:var(--d-mark);color:#1d211c}
+
+@media(min-width:761px){.home-v6 .home-library__grid--video{grid-template-columns:repeat(2,minmax(0,1fr))}}
