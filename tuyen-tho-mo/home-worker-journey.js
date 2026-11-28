@@ -168,6 +168,7 @@
   });
 
   function openLinkedTopic() {
+    if (!location.hash) return;
     const topic = document.getElementById(location.hash.slice(1));
     if (!topic?.matches("details.home-field-topic")) return;
     topic.open = true;
