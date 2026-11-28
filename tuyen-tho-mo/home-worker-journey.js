@@ -167,18 +167,14 @@
     checkTrigger.form?.dispatchEvent(new Event("submit", {bubbles:true, cancelable:true}));
   });
 
-  function openLinkedVideo() {
-    if (location.hash === "#home-kcn-video") {
-      const section = document.getElementById("home-kcn-video");
-      const details = section?.closest("details");
-      if (details) {
-        details.open = true;
-        requestAnimationFrame(() => section.scrollIntoView({ block: "start" }));
-      }
-    }
+  function openLinkedTopic() {
+    const topic = document.getElementById(location.hash.slice(1));
+    if (!topic?.matches("details.home-field-topic")) return;
+    topic.open = true;
+    requestAnimationFrame(() => topic.scrollIntoView({ block: "start" }));
   }
-  openLinkedVideo();
-  window.addEventListener("hashchange", openLinkedVideo);
+  openLinkedTopic();
+  window.addEventListener("hashchange", openLinkedTopic);
 
   if ("IntersectionObserver" in window) {
     const viewed = new Set();

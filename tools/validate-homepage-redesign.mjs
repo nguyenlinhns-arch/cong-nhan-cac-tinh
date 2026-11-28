@@ -58,6 +58,14 @@ for (const marker of [
   'href="https://www.facebook.com/reel/988978737487363"',
   'href="https://www.facebook.com/reel/1015675787556708"',
 ]) requireText(field, marker, "Ba chủ đề nổi bật");
+for (const [id, title] of [
+  ["home-kcn-video", "KCN hay làm mỏ?"],
+  ["tuyen-sinh-tai-cac-tinh", "Tuyển sinh tại các tỉnh"],
+  ["don-hoc-sinh-nhap-hoc", "Đón học sinh nhập học"],
+]) {
+  requireText(field, `<details class="home-field-topic" id="${id}">\n              <summary><span><strong>${title}</strong>`, "Chủ đề hiện trước khi mở");
+}
+if (field.includes("home-field-extra")) errors.push("Không gộp ba chủ đề vào một mục ẩn");
 if (/<iframe\b/i.test(field)) errors.push("Video chỉ nạp iframe sau khi bấm");
 if ((field.match(/data-home-pin=/g) || []).length !== 3) errors.push("Cần đúng ba Reel ghim");
 if ((home.match(/id="hanh-trinh-tu-que"/g) || []).length !== 1) errors.push("Chỉ có một mục hành trình tuyển sinh");

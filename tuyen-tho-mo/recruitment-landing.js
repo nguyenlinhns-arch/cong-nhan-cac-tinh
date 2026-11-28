@@ -31,7 +31,10 @@
       title.textContent = frame.title;
       fallback.href = reel;
       stage.replaceChildren(frame);
-      if (next) next.textContent = (index + 1 < cards.length) ? "Xem video tiếp" : "Xem thêm video";
+      if (next) {
+        next.textContent = index === 0 ? "Tiếp: Đường nộp hồ sơ"
+          : index === 1 ? "Tiếp: Từ Quảng Ngãi" : "Xem thêm video nghề mỏ";
+      }
     };
     const openFrom = (link, index) => link.addEventListener("click", event => {
       if (!ordinaryClick(event)) return;
