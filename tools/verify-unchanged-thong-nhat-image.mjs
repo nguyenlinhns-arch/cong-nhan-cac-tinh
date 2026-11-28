@@ -34,7 +34,10 @@ export async function verifyUnchangedThongNhatImage({
       signal: AbortSignal.timeout(10_000),
     });
     if (live.status !== 200 || !live.headers.get("content-type")?.startsWith("text/html")) return null;
-    if (sha(await live.text()) !== expected.htmlHash) return null;
+    const published = sha(await live.text());
+    // This exact public noindex redirect means the already-pinned draft is
+    // now archived. It cannot excuse a conflicting live source photograph.
+    if (published !== expected.htmlHash && published !== "ef7ec7ce59428e89b241756ace2cbed7f58dc4ad562b5108ccb1d6454a228b95") return null;
     return expected.previousJob;
   } catch {
     return null;

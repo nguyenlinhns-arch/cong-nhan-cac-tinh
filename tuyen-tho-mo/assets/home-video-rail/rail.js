@@ -11,6 +11,21 @@
   const retry = root.querySelector('[data-tkv-retry]');
   const cards = Array.from(rail.querySelectorAll('[data-tkv-pick]'));
 
+  // The local poster sheets are fetched only near the video chooser.
+  if (rail.dataset) {
+    if (typeof IntersectionObserver === 'function') {
+      const observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          rail.dataset.thumbnails = 'ready';
+          observer.disconnect();
+        }
+      }, {rootMargin:'260px 0px'});
+      observer.observe(rail);
+    } else rail.dataset.thumbnails = 'ready';
+  }
+  const filter = root.querySelector('[data-tkv-filter]');
+  const empty = root.querySelector('[data-tkv-empty]');
+
   const advance = root.querySelector('[data-tkv-advance]');
   const back = root.querySelector('[data-tkv-back]');
   const currentTitle = root.querySelector('[data-tkv-current-title]');
@@ -28,7 +43,9 @@
     if (back) back.hidden = false;
     function step(direction) {
       const vertical = stack.matches;
-      const stride = vertical ? cards[1].offsetTop - cards[0].offsetTop : cards[1].offsetLeft - cards[0].offsetLeft;
+      const visible = cards.filter(card => !card.hidden);
+      if (visible.length < 2) return;
+      const stride = vertical ? visible[1].offsetTop - visible[0].offsetTop : visible[1].offsetLeft - visible[0].offsetLeft;
       const from = vertical ? rail.scrollTop : rail.scrollLeft;
       const axis = vertical ? 'top' : 'left';
       rail.scrollTo({[axis]: from + stride * direction, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
@@ -39,6 +56,19 @@
     window.addEventListener('resize', syncQueue);
     document.fonts?.ready.then(syncQueue);
     syncQueue();
+  }
+  const search = filter?.querySelector('input');
+  if (search) {
+    filter.hidden = false;
+    const fold = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('đ','d');
+    const labels = cards.map(card => fold(card.dataset.tkvTitle || card.querySelector('span').textContent));
+    search.addEventListener('input', () => {
+      const terms = fold(search.value).trim().split(/\s+/).filter(Boolean);
+      cards.forEach((card,index) => { card.hidden = !terms.every(term => labels[index].includes(term)); });
+      if (empty) empty.hidden = cards.some(card => !card.hidden);
+      rail.scrollTo({top:0,left:0,behavior:'instant'});
+      syncQueue();
+    });
   }
   const playbackMeasured = new Set();
   let current, generation = 0, timeout, player, apiPromise;

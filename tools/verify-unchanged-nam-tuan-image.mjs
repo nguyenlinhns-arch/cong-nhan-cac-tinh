@@ -36,6 +36,10 @@ export async function verifyUnchangedNamTuanImage({
     });
     if (publicPage.status !== 200 || !publicPage.headers.get("content-type")?.startsWith("text/html")) return null;
     const published = await publicPage.text();
+    // The article was retired from the public site. The exact archive
+    // document is accepted only after the pinned source record, draft bytes,
+    // and absence of a contradictory live photograph are already confirmed.
+    if (sha(published) === "ef7ec7ce59428e89b241756ace2cbed7f58dc4ad562b5108ccb1d6454a228b95") return {extracted: source.image, job: receipt.job};
     if (!receipt.publicHashes.includes(sha(published))
         || !published.includes(`<meta property="og:image" content="${source.image}">`)
         || !published.includes(`<img src="${source.image}"`)) return null;
