@@ -13,7 +13,7 @@ assert.deepEqual([...block.matchAll(/data-tkv-pick="([^"]+)"/g)].map(x=>x[1]),[h
 assert.equal((block.match(/data-tkv-playlist-index="/g)||[]).length,fullIds.length);
 assert.match(block,/Chọn video <span>94 video<\/span>/);
 assert.doesNotMatch(block,/Xem kho ảnh và video/);
-const sheets=[...new Set([...block.matchAll(/playlist-sheet-(\d)\.webp/g)].map(m=>m[0]))];
+const sheets=[...new Set([...fs.readFileSync('tuyen-tho-mo/assets/home-video-rail/rail.css','utf8').matchAll(/playlist-sheet-(\d)\.webp/g)].map(m=>m[0]))];
 assert.equal(sheets.length,4);
 assert(sheets.reduce((sum,name)=>sum+fs.statSync('tuyen-tho-mo/assets/home-video-rail/'+name).size,0)<360_000);
 assert.equal((html.match(/<h1\b/g)||[]).length,1);
