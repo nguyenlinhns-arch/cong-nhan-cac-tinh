@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { rollingValidThrough } from "./rolling-valid-through.mjs";
 
 const root = path.resolve("tuyen-tho-mo");
 const master = JSON.parse(fs.readFileSync(path.resolve("operations/job-posting-master-2026.json"), "utf8"));
@@ -68,7 +69,9 @@ for (const [slug, expectedTitle, trainingDuration] of roles) {
   const expectedResponsibilities = occupationProfile?.responsibilities?.map((item) => item.replace(/[.;]+$/u, "")).join("; ");
   if (job.responsibilities !== expectedResponsibilities) errors.push(`${slug}: responsibilities are missing or inconsistent`);
   if (job.baseSalary) errors.push(`${slug}: baseSalary is not allowed because the 20–25 million commitment depends on completing the labor norm and is not a fixed base salary`);
-  if (new Date(job.validThrough).getTime() <= Date.now()) errors.push(`${slug}: validThrough is not in the future`);
+  // Tuyển liên tục: hạn gốc trong master được tự gia hạn (ngày dựng + 12 tháng) ở bước publish-rolling-valid-through.
+  const effectiveValidThrough = job.validThrough === master.valid_through ? rollingValidThrough() : job.validThrough;
+  if (new Date(effectiveValidThrough).getTime() <= Date.now()) errors.push(`${slug}: validThrough is not in the future`);
   if (!html.includes("data-application-form") || !html.includes("data-application-submit")) errors.push(`${slug}: direct application form is missing`);
 
   for (const phrase of [expectedTitle, "18–40", "1m53", "47 kg", trainingDuration, "7,5 triệu", master.income_commitment, ...dossierDocuments, master.contact.address, master.contact.admission_address]) {

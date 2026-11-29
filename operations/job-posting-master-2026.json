@@ -5,6 +5,7 @@
   "source_notice": "Thông báo số 10/TB-CĐTKV ngày 02/04/2026 và nội dung tuyển tháng 8/2026 cập nhật ngày 01/08/2026",
   "status": "open",
   "valid_through": "2026-12-31T23:59:59+07:00",
+  "valid_through_policy": "Tuyển liên tục mọi năm: khi đưa lên web, hạn này được thay bằng ngày dựng + 12 tháng (tools/publish-rolling-valid-through.mjs).",
   "title": "Tuyển lao động nam học nghề mỏ hầm lò – làm việc tại Quảng Ninh",
   "hiring_organization": "Tập đoàn Công nghiệp Than - Khoáng sản Việt Nam (TKV)",
   "recruitment_coordinator": "Trường Cao đẳng Than - Khoáng sản Việt Nam",
