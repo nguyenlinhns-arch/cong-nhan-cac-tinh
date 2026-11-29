@@ -315,6 +315,8 @@ jobs:
                 && grep -Fq 'href="#chon-video"' "$html_file" \
                 && grep -Fq 'class="header-cta home-header-video" href="#chon-video"' "$html_file" \
                 && grep -Fq 'data-tkv-browse-next hidden' "$html_file" \
+                && grep -Fq 'id="bai-viet-thuc-te"' "$html_file" \
+                && grep -Fq 'career-work-source' "$html_file" \
                 && grep -Fq 'data-tkv-count role="status">93 video' "$html_file" \
                 && grep -Fq '/mobile-core.js?v=1' "$html_file" \
                 && grep -Fq 'class="home-province-quick"' "$html_file" \

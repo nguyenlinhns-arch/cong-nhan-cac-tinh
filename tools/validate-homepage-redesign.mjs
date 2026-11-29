@@ -44,7 +44,7 @@ for (const marker of ["home-v6-button--primary", "home-v6-button--secondary", 'h
 
 if (!heroActions.includes('href="#dang-ky"')) errors.push("Nút đăng ký đầu trang phải dẫn đến form thật");
 if (!(home.indexOf('data-recruitment-entry') < home.indexOf('id="tkv-video-title"'))) errors.push("Trang chủ phải mở đầu bằng tuyển dụng thay vì video");
-const order = ["hanh-trinh-tu-que", "home-kcn-video", "tuyen-sinh-tai-cac-tinh", "don-hoc-sinh-nhap-hoc", "thuc-te", "tkv-video-title", "tu-van", "nghe-dang-tuyen", "tu-kiem-tra", "thong-tin", "kho-noi-dung"];
+const order = ["hanh-trinh-tu-que", "home-kcn-video", "tuyen-sinh-tai-cac-tinh", "don-hoc-sinh-nhap-hoc", "thuc-te", "tkv-video-title", "nghe-dang-tuyen", "bai-viet-thuc-te", "tu-van", "tu-kiem-tra", "thong-tin", "kho-noi-dung"];
 let previous = -1;
 for (const id of order) {
   const current = home.indexOf(`id="${id}"`);

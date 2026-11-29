@@ -45,9 +45,9 @@ assert(content.includes('.site-header .header-inner'), 'Full responsive header r
 assert(Buffer.byteLength(critical) <= 18000, 'Keep existing critical CSS budget');
 
 const editorial = read('recruitment-home.css');
-assert(html.includes('/recruitment-home.css?v=20'), 'Homepage editorial surface must invalidate older overrides');
+assert(html.includes('/recruitment-home.css?v=21'), 'Homepage editorial surface must invalidate older overrides');
 assert.match(html, /<div class="home-v6-income">\s*<small>[^<]+<\/small>\s*<p><strong>20–25 triệu\/tháng<\/strong> <span>khi hoàn thành định mức lao động<\/span><\/p>\s*<\/div>/, "Keep the income amount and its qualification visible together");
-const homepageOrder = ['thuc-te','tu-van','nghe-dang-tuyen','tu-kiem-tra','thong-tin','kho-noi-dung'].map(id => html.indexOf(`id="${id}"`));
+const homepageOrder = ['thuc-te','nghe-dang-tuyen','bai-viet-thuc-te','tu-van','tu-kiem-tra','thong-tin','kho-noi-dung'].map(id => html.indexOf(`id="${id}"`));
 assert(homepageOrder.every((at,index) => at >= 0 && (index === 0 || at > homepageOrder[index-1])), 'Show video before registration; keep the library accessible');
 assert.match(html, /<div class="tkv-video" data-tkv-video>/, 'Keep the main playlist visible without opening a disclosure');
 assert.match(html, /<section class="home-field" id="hanh-trinh-tu-que"/, 'Keep the video guide easy to reach');
@@ -99,6 +99,16 @@ try {
 }
 console.log(JSON.stringify({status: 'home-first-paint-pass', blockingLayoutBundles: 2, preloadedFonts: 6, lateFontSwap: false, idempotentBuild: true}, null, 2));
 
+const work = html.match(/id="nghe-dang-tuyen"[\s\S]*?<\/section>/u)?.[0] || '';
+const reads = html.match(/id="bai-viet-thuc-te"[\s\S]*?<\/section>/u)?.[0] || '';
+assert.match(work,/Ba nghề mỏ làm những việc gì/);
+assert.equal((work.match(/Xem chi tiết nghề/g)||[]).length,3);
+assert.match(work,/554\/HD-CĐTKV/);
+assert.equal((reads.match(/<li><a href=/g)||[]).length,3);
+assert.match(reads,/chon-kcn-hay-lam-mo/);
+assert.match(reads,/ia-rdeh-gia-lai-con-duong-den-vung-mo/);
+assert.match(reads,/quang-ngai-hanh-trinh-den-vung-mo-quang-ninh/);
+assert.ok(html.indexOf('id="bai-viet-thuc-te"') < html.indexOf('class="landing-detail landing-details-full"'));
 assert.match(html, /class="header-cta home-header-video" href="#chon-video"/);
 assert.match(html, /home-v6-button--secondary" href="#hanh-trinh-tu-que"[^>]*>Tìm hiểu nghề/);
 const field = html.match(/id="tuyen-sinh-tai-cac-tinh"[\s\S]*?<\/details>/u)?.[0] || '';
