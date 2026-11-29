@@ -62,7 +62,7 @@
         event.preventDefault();
         show(active + 1);
         title.focus({preventScroll:true});
-      } else leave(event, "#thuc-te", "tkv-video-title");
+      } else leave(event, "#chon-video", "chon-video");
     });
     apply?.addEventListener("click", event => leave(event, "#dang-ky", "consult-title"));
     dialog.addEventListener("close", () => {

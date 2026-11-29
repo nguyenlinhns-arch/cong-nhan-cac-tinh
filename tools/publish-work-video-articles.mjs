@@ -100,8 +100,6 @@ function publicLinks(html,route){
 }
 function editHome(html){
   return html
-    .replace(/<a class="home-field__media" href="\/tin-nganh-than\/[^"]+"[^>]*>\s*(<img[^>]+>)\s*<\/a>/,'<div class="home-field__media">$1</div>')
-    .replace('<p>Than Quang Hanh tư vấn nghề mỏ tại xã Đường Thượng, Tuyên Quang.</p>','<p>Xem các buổi tư vấn nghề mỏ tại Gia Lai và Quảng Ngãi.</p>')
     .replace(/<div class="home-section-head"><p class="home-step">Xem thêm<\/p><h2 id="home-library-title">[^<]+<\/h2>[\s\S]*?<\/div>/,'<div class="home-section-head"><h2 id="home-library-title">Video và bảng lương thực tế</h2></div>')
     .replace('home-library__grid home-library__grid--four','home-library__grid home-library__grid--video')
     .replace(/<section class="home-worker-questions"[^>]*>[\s\S]*?<\/section>/,'')

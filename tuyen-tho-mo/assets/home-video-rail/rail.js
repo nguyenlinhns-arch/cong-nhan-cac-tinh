@@ -30,6 +30,7 @@
   const back = root.querySelector('[data-tkv-back]');
   const currentTitle = root.querySelector('[data-tkv-current-title]');
   const hostLink = root.querySelector('[data-tkv-host-link]');
+  const browseNext = root.querySelector('[data-tkv-browse-next]');
   const stack = window.matchMedia('(min-width: 841px)');
   function syncQueue() {
     if (!back || !advance) return;
@@ -224,6 +225,7 @@
     if (currentTitle) currentTitle.textContent = title;
     source.href = link.href;
     if (hostLink) { hostLink.href = link.href; hostLink.hidden = false; }
+    if (browseNext) browseNext.hidden = false;
     if (movedFocus) stage.focus({preventScroll: true});
     if (!keyboard && !stack.matches) {
       stage.scrollIntoView({block: 'start', behavior: 'instant'});

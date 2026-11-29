@@ -38,6 +38,7 @@ assert.doesNotMatch(block,/data-tkv-(?:live|controls|prev|next)\b|<small>\d{2} \
 assert.doesNotMatch(block,/tkv-video__meta|tkv-video__badge|tkv-video__playlist|<h3 id="tkv-rail-title"/);
 assert.match(block,/data-tkv-rail tabindex="0" role="group" aria-label="Danh sách video nghề mỏ"/);
 assert.match(block,/data-tkv-actions[^>]+hidden/);
+assert.match(block,/href="#chon-video" data-tkv-browse-next hidden>/);
 assert.match(block,/id="chon-video" tabindex="-1"/);
 assert.match(block,/id="video-province" data-tkv-province/);
 assert.equal((block.match(/data-g="\d+"/g)||[]).length,93);
@@ -50,6 +51,7 @@ const rail={querySelectorAll:()=>cards,scrollLeft:0,scrollWidth:2010,clientWidth
 const status={},source={},currentTitle={},notice={hidden:true};const timers=new Map();let seq=0;const players=[];const button=k=>({addEventListener(_,fn){listeners[k]=fn}});
 const fields={'[data-tkv-stage]':stage,'[data-tkv-rail]':rail,'[data-tkv-status]':status,'[data-tkv-source]':source,'[data-tkv-current-title]':currentTitle};
 const actions={hidden:true};fields['[data-tkv-actions]']=actions;
+const browseNext={hidden:true};fields['[data-tkv-browse-next]']=browseNext;
 const retry=Object.assign(button('retry'),{hidden:true});fields['[data-tkv-notice]']=notice;fields['[data-tkv-retry]']=retry;
 const advance=Object.assign(button('advance'),{hidden:true});fields['[data-tkv-advance]']=advance;
 const back=Object.assign(button('back'),{hidden:true});fields['[data-tkv-back]']=back;
@@ -73,7 +75,8 @@ function verify(id, autoplay='1'){
 }
 assert.equal(stage.children[0],first);
 assert.equal(click(first,{ctrlKey:true}),false);assert.equal(stage.children[0],first);
-assert.ok(click(first,{detail:0})); verify(hero);assert.equal(doc.activeElement,stage);assert.equal(stage.scrolls,0);
+assert.equal(browseNext.hidden,true);
+assert.ok(click(first,{detail:0})); verify(hero);assert.equal(browseNext.hidden,false);assert.equal(doc.activeElement,stage);assert.equal(stage.scrolls,0);
 for(const [i,link] of cards.entries()){
  doc.activeElement=link;
  assert.ok(click(link,i===0?{detail:0}:{}));verify(ids[i]);assert.equal(source.href,link.href);

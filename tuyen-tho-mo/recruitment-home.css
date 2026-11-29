@@ -929,3 +929,46 @@ html:root .home-v6 .home-v6-hero__visual .home-hero-video-link>.home-hero-video-
  html:root body .home-v6 .home-v6-hero[data-recruitment-entry] .home-v6-actions{grid-template-columns:max-content max-content minmax(0,1fr)!important;gap:2px 14px}
  html:root body .home-v6 .home-v6-hero[data-recruitment-entry] .home-v6-button--primary{grid-column:1/-1;justify-self:start}
 }
+
+/* Local clips open directly. Keep the guide and the full library distinct. */
+html:root .home-v6 .home-field__province-stories{display:block;padding:0 0 7px}
+.home-field__province-stories>a{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  min-height:54px;padding:7px 2px;border-block-start:1px solid var(--home-rule);
+  color:var(--d-ink)!important;text-decoration:none;line-height:1.38;
+}
+.home-field__province-stories>a small{display:block;font-size:.74rem;color:var(--d-mark)}
+.home-field__province-stories>a strong{display:block;font-size:.9rem}
+.home-field__province-stories>a b{flex:none;color:var(--d-strong)}
+.home-field__province-stories>a:is(:hover,:focus-visible) strong{text-decoration:underline;text-underline-offset:3px}
+#thuc-te .home-watch-browse-next{display:none}
+@media(max-width:840px){
+ #thuc-te .home-watch-browse-next:not([hidden]){
+  display:inline-flex;align-items:center;gap:7px;min-height:44px;
+  color:var(--d-strong);font-size:.87rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;
+ }
+}
+
+html:root body:has(.home-funnel) .tl-consent-banner:not([hidden]){
+ background:#202c24!important;color:#f2eee3!important;border-color:#647267!important;
+ box-shadow:0 8px 32px #10171280!important;
+}
+html:root body:has(.home-funnel) .tl-consent-banner__copy span{color:#d9e0d3!important}
+html:root body:has(.home-funnel) .tl-consent-banner__copy a{color:#f2d29e!important}
+html:root body:has(.home-funnel) .tl-consent-banner [data-consent-choice]{
+ background:#26332a!important;color:#f2eee3!important;border-color:#829487!important;
+}
+html:root body:has(.home-funnel) .tl-consent-banner [data-consent-choice]:hover{background:#34463a!important}
+html:root body:has(.home-funnel) .tl-consent-banner [data-consent-choice]:focus-visible{outline-color:#f2d29e!important}
+@media(max-width:767px){
+ html:root body:has(.home-funnel) .tl-consent-banner:not([hidden]){
+  bottom:max(12px,env(safe-area-inset-bottom))!important;
+ }
+}
+#thuc-te .home-watch-actions{display:inline-flex;flex-wrap:wrap;gap:2px 14px}
+#thuc-te .home-watch-actions:not(:has(a:not([hidden]))){display:none}
+#thuc-te .home-watch-meta:has([data-tkv-host-link]:not([hidden])) [data-tkv-source]{display:none}
+@media(max-width:840px){
+ #thuc-te .home-watch-actions{flex-basis:100%}
+ #thuc-te .home-watch-host-link:not([hidden]){display:inline-flex;align-items:center;gap:4px;min-height:44px}
+}

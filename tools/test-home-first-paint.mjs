@@ -45,7 +45,7 @@ assert(content.includes('.site-header .header-inner'), 'Full responsive header r
 assert(Buffer.byteLength(critical) <= 18000, 'Keep existing critical CSS budget');
 
 const editorial = read('recruitment-home.css');
-assert(html.includes('/recruitment-home.css?v=19'), 'Homepage editorial surface must invalidate older overrides');
+assert(html.includes('/recruitment-home.css?v=20'), 'Homepage editorial surface must invalidate older overrides');
 assert.match(html, /<div class="home-v6-income">\s*<small>[^<]+<\/small>\s*<p><strong>20–25 triệu\/tháng<\/strong> <span>khi hoàn thành định mức lao động<\/span><\/p>\s*<\/div>/, "Keep the income amount and its qualification visible together");
 const homepageOrder = ['thuc-te','tu-van','nghe-dang-tuyen','tu-kiem-tra','thong-tin','kho-noi-dung'].map(id => html.indexOf(`id="${id}"`));
 assert(homepageOrder.every((at,index) => at >= 0 && (index === 0 || at > homepageOrder[index-1])), 'Show video before registration; keep the library accessible');
@@ -53,14 +53,14 @@ assert.match(html, /<div class="tkv-video" data-tkv-video>/, 'Keep the main play
 assert.match(html, /<section class="home-field" id="hanh-trinh-tu-que"/, 'Keep the video guide easy to reach');
 assert.ok(html.indexOf('id="home-kcn-video"') < html.indexOf('id="thuc-te"'), 'Show the comparison before the main video archive');
 assert.ok(Buffer.byteLength(read('recruitment-landing.css')) <= 13000, 'Keep the landing layout CSS small');
-assert.match(html, /href="#thuc-te" data-journey-shortcut="videos"/, 'Homepage offers a direct path to video');
+assert.match(html, /href="#chon-video" data-journey-shortcut="videos"/, 'Homepage offers a direct path to video');
 assert.deepEqual([...html.matchAll(/data-home-pin="(\d+)"/g)].map(m=>m[1]), ['1830954464696355','2512643852519964','1015675787556708']);
 assert.equal((html.match(/class="home-pin__card"/g)||[]).length, 2, 'Lead with two large video previews');
 assert.match(html, /<div class="home-watch-guide__next">\s*<a [^>]*data-home-pin="1015675787556708"/, 'Keep the third Reel as a link below both previews, still in the watch order');
 assert.match(read('recruitment-landing.css'), /\.home-pin-grid\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/, 'Featured videos share two equally sized columns where there is room');
 assert.match(html, /class="tl-mobile-contact__journey" href="#dang-ky"/, "Mobile CTA reaches the embedded sign-up without JavaScript");
 assert.match(html, /href="#dang-ky" data-pin-apply/, "Reel dialog has a visible path to sign-up");
-assert.match(html, /href="#thuc-te" data-pin-next/, "The last Reel can continue to the video library");
+assert.match(html, /href="#chon-video" data-pin-next/, "The last Reel can continue to the video library");
 assert.match(html, /<noscript><a [^>]+data-form-fallback>Đăng ký học nghề<\/a><\/noscript>/, 'Only expose the fallback if JavaScript is off');
 assert.doesNotMatch(html, /Mở biểu mẫu toàn trang/);
 assert.match(html, /id="landing-apply-frame" src="\/viec-lam\/cong-nhan-mo-ham-lo-quang-ninh\/\?nhung=1"/, "The iframe must not scroll the homepage as it loads; the top-level CTA retains its anchor");
@@ -98,3 +98,10 @@ try {
   fs.rmSync(temp, {recursive: true, force: true});
 }
 console.log(JSON.stringify({status: 'home-first-paint-pass', blockingLayoutBundles: 2, preloadedFonts: 6, lateFontSwap: false, idempotentBuild: true}, null, 2));
+
+assert.match(html, /class="header-cta home-header-video" href="#chon-video"/);
+assert.match(html, /home-v6-button--secondary" href="#hanh-trinh-tu-que"[^>]*>Tìm hiểu nghề/);
+const field = html.match(/id="tuyen-sinh-tai-cac-tinh"[\s\S]*?<\/details>/u)?.[0] || '';
+assert.match(field, /Tư vấn nghề mỏ tại Ia RDeh/);
+assert.match(field, /Hành trình ra Quảng Ninh nhập học/);
+assert.doesNotMatch(field, /Tuyên Quang|<img/);
