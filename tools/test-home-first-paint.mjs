@@ -3,6 +3,10 @@ import path from 'node:path';
 import os from 'node:os';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { isHomeV12, skipHomeV12 } from "./home-v12.mjs";
+
+if (isHomeV12()) skipHomeV12("test-home-first-paint");
+else {
 
 const root = path.resolve(import.meta.dirname, '..');
 const read = name => fs.readFileSync(path.join(root, 'tuyen-tho-mo', name), 'utf8');
@@ -118,3 +122,5 @@ const field = html.match(/id="tuyen-sinh-tai-cac-tinh"[\s\S]*?<\/details>/u)?.[0
 assert.match(field, /Tư vấn nghề mỏ tại Ia RDeh/);
 assert.match(field, /Hành trình ra Quảng Ninh nhập học/);
 assert.doesNotMatch(field, /Tuyên Quang|<img/);
+
+}

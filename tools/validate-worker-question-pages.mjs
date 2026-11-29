@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { isHomeV12 } from "./home-v12.mjs";
 
 const ROOT = process.env.WORKER_QUESTION_ROOT
   ? path.resolve(process.env.WORKER_QUESTION_ROOT)
@@ -127,7 +128,7 @@ for (const legacy of ["hai hướng đang tuyển là khai thác mỏ hầm lò 
 const home = load("index.html");
 requireText(home, "data-worker-question-hub", "trang chủ");
 requireText(home, "Xem đủ 20 câu hỏi", "trang chủ");
-requireText(home, "/home-content.css?v=4", "trang chủ");
+if (!isHomeV12(home)) requireText(home, "/home-content.css?v=4", "trang chủ");
 
 const contact = load("lien-he-di-lam-mo-than-quang-ninh/index.html");
 requireText(contact, "20 câu hỏi cần biết trước khi đi làm mỏ", "trang liên hệ");

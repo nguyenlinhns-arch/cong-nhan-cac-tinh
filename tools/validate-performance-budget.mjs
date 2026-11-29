@@ -3,6 +3,7 @@ import "./test-video-thumbnails.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import { isHomeV12 } from "./home-v12.mjs";
 
 const root = path.resolve("tuyen-tho-mo");
 const base = "https://thaylinhtuyenthomo.vn";
@@ -66,27 +67,30 @@ for (const marker of ["data-open-consent", "LCP, INP, CLS", "Mặc định Googl
 }
 
 const home = read("index.html");
+// Trang chủ v12 có bộ kiểm riêng (tools/validate-home-v12.mjs); các mốc của bố cục cũ chỉ áp dụng khi không phải v12.
+const HOME_V12 = isHomeV12(home);
+const failHome = (message) => { if (!HOME_V12) fail(message); };
 const homeScript = read("portal-official.js");
 const homeStyles = read("landing-recruitment.css");
-if (!/<link rel="stylesheet" href="\/home-content\.css\?v=4">/.test(home) || home.includes("data-home-content-loader")) fail("Trang chủ: CSS bố cục phải có trong HTML trước lần vẽ đầu tiên");
-if ((home.match(/data-home-font-preload/g) || []).length !== 6) fail("Trang chủ: thiếu preload các font cục bộ");
-if ((read("home-critical.css").match(/font-display:optional/g) || []).length !== 6) fail("Trang chủ: font không được hoán đổi muộn gây xô lệch bố cục");
+if (!/<link rel="stylesheet" href="\/home-content\.css\?v=4">/.test(home) || home.includes("data-home-content-loader")) failHome("Trang chủ: CSS bố cục phải có trong HTML trước lần vẽ đầu tiên");
+if ((home.match(/data-home-font-preload/g) || []).length !== 6) failHome("Trang chủ: thiếu preload các font cục bộ");
+if ((read("home-critical.css").match(/font-display:optional/g) || []).length !== 6) failHome("Trang chủ: font không được hoán đổi muộn gây xô lệch bố cục");
 if (/<link\b(?=[^>]*rel=["']preload["'])(?=[^>]*(?:home-featured-16x9|youtube-[\w-]+)\.jpg)[^>]*>/i.test(home)) {
-  fail("Trang chủ: không tải trước ảnh bìa video nằm dưới màn hình đầu");
+  failHome("Trang chủ: không tải trước ảnh bìa video nằm dưới màn hình đầu");
 }
 const homeVideoFacades = (home.match(/<a\b[^>]*class="tkv-video__cover-link"[^>]*data-tkv-pick/g) || []).length;
-if (homeVideoFacades !== 1) fail(`Trang chủ đơn giản: dự kiến 1 lớp xem trước video, thực tế ${homeVideoFacades}`);
-if (/<iframe\b[^>]+youtube/i.test(home)) fail("Trang chủ: còn tạo trình phát YouTube trước khi người dùng bấm xem");
+if (homeVideoFacades !== 1) failHome(`Trang chủ đơn giản: dự kiến 1 lớp xem trước video, thực tế ${homeVideoFacades}`);
+if (/<iframe\b[^>]+youtube/i.test(home)) failHome("Trang chủ: còn tạo trình phát YouTube trước khi người dùng bấm xem");
 const facebookReelFrames = home.match(/<iframe\b[^>]+facebook\.com\/plugins\/video\.php[^>]*>/gi) || [];
 const facebookReelFacades = home.match(/data-facebook-reel-facade|data-home-reel="/g) || [];
-if (facebookReelFrames.length) fail("Trang chủ: iframe Facebook chỉ được tạo sau khi người dùng bấm phát");
-if (facebookReelFacades.length !== 1) fail(`Trang chủ: dự kiến 1 lớp xem trước Facebook Reel, thực tế ${facebookReelFacades.length}`);
-if (/rel=["']preconnect["'][^>]+youtube-nocookie\.com/i.test(home)) fail("Trang chủ: còn mở sớm kết nối trình phát YouTube");
+if (facebookReelFrames.length) failHome("Trang chủ: iframe Facebook chỉ được tạo sau khi người dùng bấm phát");
+if (facebookReelFacades.length !== 1) failHome(`Trang chủ: dự kiến 1 lớp xem trước Facebook Reel, thực tế ${facebookReelFacades.length}`);
+if (/rel=["']preconnect["'][^>]+youtube-nocookie\.com/i.test(home)) failHome("Trang chủ: còn mở sớm kết nối trình phát YouTube");
 for (const marker of ["mountYouTubePlayer", "mountFacebookReel", "renderVideoFacade", "activateFacade", "host.replaceChildren(frame)"]) {
-  if (!homeScript.includes(marker)) fail(`Trang chủ: thiếu hành vi video ${marker}`);
+  if (!homeScript.includes(marker)) failHome(`Trang chủ: thiếu hành vi video ${marker}`);
 }
 for (const marker of ["home-video-facade", "home-video-facade__play", "focus-visible"]) {
-  if (!homeStyles.includes(marker)) fail(`Trang chủ: thiếu kiểu lớp xem trước ${marker}`);
+  if (!homeStyles.includes(marker)) failHome(`Trang chủ: thiếu kiểu lớp xem trước ${marker}`);
 }
 const optimizedHomeImages = [
   ["/assets/home-video-rail/tkv-tho-lo-13500-poster.jpg", "1672", "941", "lazy"],
@@ -101,11 +105,11 @@ const optimizedHomeImages = [
 for (const [source, width, height, delivery] of optimizedHomeImages) {
   const escaped = source.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const tags = [...home.matchAll(new RegExp(`<img\\b[^>]*src=["']${escaped}["'][^>]*>`, "gi"))].map((match) => match[0]);
-  if (!tags.length) fail(`Trang chủ: thiếu ảnh Vinacomin ${source}`);
+  if (!tags.length) failHome(`Trang chủ: thiếu ảnh Vinacomin ${source}`);
   else {
     const deliveryMarker = delivery === "eager" ? 'fetchpriority="high"' : 'loading="lazy"';
     const markers = [deliveryMarker, "decoding=\"async\"", `width=\"${width}\"`, `height=\"${height}\"`];
-    if (!tags.some((tag) => markers.every((marker) => tag.includes(marker)))) fail(`Trang chủ: ảnh ${source} chưa đủ thuộc tính tải và chống dịch chuyển bố cục`);
+    if (!tags.some((tag) => markers.every((marker) => tag.includes(marker)))) failHome(`Trang chủ: ảnh ${source} chưa đủ thuộc tính tải và chống dịch chuyển bố cục`);
   }
 }
 

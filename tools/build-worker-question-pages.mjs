@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { isHomeV12 } from "./home-v12.mjs";
 
 const ROOT = process.env.WORKER_QUESTION_ROOT
   ? path.resolve(process.env.WORKER_QUESTION_ROOT)
@@ -243,6 +244,8 @@ const machineFeed = {
 };
 write("tuyen-tho-mo/worker-questions.json", JSON.stringify(machineFeed, null, 2) + "\n");
 
+// Trang chủ v12 tự có lối vào 20 câu hỏi (data-worker-question-hub); không chèn khối của bố cục cũ.
+if (!isHomeV12()) {
 let home = read("tuyen-tho-mo/index.html");
 // worker-questions.css đã nằm trong home-content.css để không chặn lần vẽ đầu tiên.
 home = home.replace(/\n\s*<section\b[^>]*data-worker-question-hub[^>]*>[\s\S]*?<\/section>\s*/g, "\n");
@@ -255,6 +258,7 @@ if (!home.includes("\"name\":\"20 câu hỏi trước khi đi làm mỏ\"")) {
   );
 }
 write("tuyen-tho-mo/index.html", home);
+}
 
 let contact = read("tuyen-tho-mo/lien-he-di-lam-mo-than-quang-ninh/index.html");
 if (!contact.includes("/worker-questions.css?v=1")) {

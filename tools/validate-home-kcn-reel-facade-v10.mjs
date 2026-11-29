@@ -1,4 +1,8 @@
 import fs from "node:fs";
+import { isHomeV12, skipHomeV12 } from "./home-v12.mjs";
+
+if (isHomeV12()) skipHomeV12("validate-home-kcn-reel-facade-v10");
+else {
 
 const html = fs.readFileSync("tuyen-tho-mo/index.html", "utf8");
 const portal = fs.readFileSync("tuyen-tho-mo/portal-official.js", "utf8");
@@ -25,4 +29,6 @@ if (errors.length) {
     clickToLoad: true,
     errors: 0,
   }, null, 2));
+}
+
 }

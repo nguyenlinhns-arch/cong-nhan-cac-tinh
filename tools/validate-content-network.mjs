@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { isHomeV12 } from "./home-v12.mjs";
 
 const root = path.resolve("tuyen-tho-mo");
 const base = "https://thaylinhtuyenthomo.vn";
@@ -154,7 +155,8 @@ for (const file of contentFiles) {
   const html = fs.readFileSync(file,"utf8");
   const relative = path.relative(root,file).split(path.sep).join("/");
   if (!html.includes('/analytics.js?v=6')) fail(`${relative}: chưa nạp analytics v6`);
-  const isAdsLanding = relative === "tuyen-tho-mo-quang-ninh/index.html";
+  // Trang chủ v12 tự có thanh liên hệ và CSS nội tuyến; không nạp lớp mobile-core để tránh hai thanh liên hệ chồng nhau.
+  const isAdsLanding = relative === "tuyen-tho-mo-quang-ninh/index.html" || (relative === "index.html" && isHomeV12(html));
   const css = relative === "index.html" ? "/home-critical.css?v=3" : "/mobile-core.css?v=1";
   if (!isAdsLanding && !html.includes(css)) fail(`${relative}: chưa nạp ${css}`);
   if (!isAdsLanding && !html.includes('/mobile-core.js?v=1')) fail(`${relative}: chưa nạp /mobile-core.js?v=1`);

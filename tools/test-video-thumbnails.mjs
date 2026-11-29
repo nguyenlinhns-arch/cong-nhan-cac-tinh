@@ -2,6 +2,10 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import { reelImage, reelThumbnail } from "./video-thumbnail-assets.mjs";
+import { isHomeV12, skipHomeV12 } from "./home-v12.mjs";
+
+if (isHomeV12()) skipHomeV12("test-video-thumbnails");
+else {
 
 const file = "tuyen-tho-mo/index.html";
 const before = fs.readFileSync(file, "utf8");
@@ -83,3 +87,5 @@ assert.equal(host.frame.tag, "iframe");
 assert.ok(host.frame.src.includes("988978737487363"));
 assert.equal(host.frame.loading, "eager");
 console.log(JSON.stringify({ runtimeProvincePosters: 2, imageClickLoadsCorrectVideo: true }));
+
+}

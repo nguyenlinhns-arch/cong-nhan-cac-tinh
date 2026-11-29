@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { isHomeV12 } from "./home-v12.mjs";
 
 const root = path.resolve(process.argv.find(x => x.startsWith('--root='))?.slice(7) || 'tuyen-tho-mo');
 const check = process.argv.includes('--check');
@@ -89,7 +90,7 @@ if (check) assert.equal(changed,0,'Published text pass must be idempotent');
 assert(pages >= 100, 'Expected a full public recruitment build');
 const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 assert(!/home-editor-reading|home-real-reads|home-article-shortcut|6 bài cần biết trước khi đăng ký/.test(home), 'Do not restore the removed homepage article bundle');
-assert.equal((home.match(/data-home-pin=/g)||[]).length, 3);
+if (!isHomeV12(home)) assert.equal((home.match(/data-home-pin=/g)||[]).length, 3);
 assert(home.includes('Hỗ trợ 7,5 triệu đồng trong thời gian học'));
 assert(home.includes('20–25 triệu/tháng') && home.includes('khi hoàn thành định mức lao động'));
 assert(home.includes('id="landing-apply-frame"') && home.includes('?nhung=1"') && !home.includes('?nhung=1#dang-ky'));

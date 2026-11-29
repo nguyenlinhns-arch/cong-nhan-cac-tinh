@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { isHomeV12 } from './home-v12.mjs';
 
 const root = path.resolve(process.argv.find(x => x.startsWith('--root='))?.slice(7) || 'tuyen-tho-mo');
 const check = process.argv.includes('--check');
@@ -37,7 +38,9 @@ function walk(dir){
 }
 const main = html => html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] || '';
 const home=read('index.html');
-const mineYouTube=new Set([...home.matchAll(/data-tkv-pick="([\w-]{11})"/g)].map(m=>m[1]));
+const HOME_V12=isHomeV12(home);
+// Trang chủ v12 nạp playlist từ dữ liệu, không còn thẻ data-tkv-pick: lấy danh sách video từ manifest playlist gốc.
+const mineYouTube=new Set(HOME_V12?JSON.parse(fs.readFileSync('content/home-work-video-playlist.json','utf8')).items.map(i=>i.id):[...home.matchAll(/data-tkv-pick="([\w-]{11})"/g)].map(m=>m[1]));
 mineYouTube.add('3PW12HZv79s'); // Footage of underground production at Than Thống Nhất.
 assert(mineYouTube.size>=13);
 function knownVideos(body){
@@ -106,8 +109,8 @@ function editHome(html){
     .replace('Điều kiện, hồ sơ, nơi học và cẩm nang','Điều kiện, hồ sơ và nơi học');
 }
 for(const [route,{rel,html}] of pages){
-  const next=hidden.has(route)?retired:publicLinks(route==='/'?editHome(html):html,route);
-  if(route==='/'){
+  const next=hidden.has(route)?retired:publicLinks(route==='/'&&!HOME_V12?editHome(html):html,route);
+  if(route==='/'&&!HOME_V12){
     assert(next.includes('id="landing-apply-frame"')&&next.includes('?nhung=1"'));
     assert(next.includes('class="header-cta" href="#dang-ky"')&&next.includes('href="#dang-ky" data-pin-apply'));
     assert(!next.includes('data-context="home-after-reels"'));

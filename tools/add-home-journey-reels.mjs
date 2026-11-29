@@ -1,6 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { reelImage, reelThumbnail } from './video-thumbnail-assets.mjs';
+import { isHomeV12, skipHomeV12 } from "./home-v12.mjs";
+
+if (isHomeV12()) skipHomeV12("add-home-journey-reels");
+else {
 
 const file = path.resolve('tuyen-tho-mo', 'index.html');
 if (!fs.existsSync(file)) throw new Error(`Missing homepage: ${file}`);
@@ -78,3 +82,5 @@ for (const reel of reels) {
 
 fs.writeFileSync(file, html);
 console.log(JSON.stringify({status:'ok', reels: reels.map((r) => r.id)}, null, 2));
+
+}
