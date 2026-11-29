@@ -23,6 +23,15 @@ const files = [];
   }
 })(root);
 
+// jooble.xml dùng dạng DD.MM.YYYY trong <expire>
+const dmy = (iso) => iso.slice(0, 10).split("-").reverse().join(".");
+const joobleFile = path.join(root, "jooble.xml");
+if (fs.existsSync(joobleFile)) {
+  const xml = fs.readFileSync(joobleFile, "utf8");
+  if (check) assert.ok(!xml.includes(`<expire>${dmy(source)}</expire>`), "jooble.xml còn hạn gốc chưa gia hạn");
+  else fs.writeFileSync(joobleFile, xml.replaceAll(`<expire>${dmy(source)}</expire>`, `<expire>${dmy(rolled)}</expire>`));
+}
+
 let changed = 0, occurrences = 0, remaining = 0;
 for (const file of files) {
   const text = fs.readFileSync(file, "utf8");
