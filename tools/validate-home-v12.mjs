@@ -24,7 +24,7 @@ let types = [];
 try { types = JSON.parse(ld[1])["@graph"].map((x) => x["@type"]); } catch (e) { errors.push(`JSON-LD lỗi: ${e.message}`); }
 need(types.filter((t) => t === "JobPosting").length === 3, "cần đúng 3 JobPosting");
 need(types.includes("Organization") && !types.includes("FAQPage"), "cần Organization; trang chủ không dùng FAQPage (chính sách audit-technical-seo)");
-need(!/"validThrough"/.test(home), "không ghi validThrough: tuyển liên tục mọi năm");
+need((home.match(/"validThrough"/g) || []).length === 3, "3 JobPosting cần validThrough (được tự gia hạn khi đưa lên web)");
 need(!/20\d\d/.test(visible), "chữ hiển thị không được có năm cố định (tuyển liên tục mọi năm)");
 
 // 2. Mục bắt buộc và neo cũ mà các trang khác đang trỏ tới

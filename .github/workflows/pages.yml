@@ -231,6 +231,11 @@ jobs:
         run: |
           node tools/publish-recruitment-alignment.mjs
           node tools/publish-recruitment-alignment.mjs --check
+      - name: Roll JobPosting validThrough (tuyển liên tục mọi năm)
+        run: |
+          # validThrough = ngày đưa lên web + 12 tháng; lượt chạy hằng ngày giữ tin tuyển luôn còn hạn.
+          node tools/publish-rolling-valid-through.mjs
+          node tools/publish-rolling-valid-through.mjs --check
       - uses: actions/upload-pages-artifact@v3
         with:
           # Publish the recruitment portal at the custom-domain root.
