@@ -45,7 +45,7 @@ assert(content.includes('.site-header .header-inner'), 'Full responsive header r
 assert(Buffer.byteLength(critical) <= 18000, 'Keep existing critical CSS budget');
 
 const editorial = read('recruitment-home.css');
-assert(html.includes('/recruitment-home.css?v=21'), 'Homepage editorial surface must invalidate older overrides');
+assert(html.includes('/recruitment-home.css?v=22'), 'Homepage editorial surface must invalidate older overrides');
 assert.match(html, /<div class="home-v6-income">\s*<small>[^<]+<\/small>\s*<p><strong>20–25 triệu\/tháng<\/strong> <span>khi hoàn thành định mức lao động<\/span><\/p>\s*<\/div>/, "Keep the income amount and its qualification visible together");
 const homepageOrder = ['thuc-te','nghe-dang-tuyen','bai-viet-thuc-te','tu-van','tu-kiem-tra','thong-tin','kho-noi-dung'].map(id => html.indexOf(`id="${id}"`));
 assert(homepageOrder.every((at,index) => at >= 0 && (index === 0 || at > homepageOrder[index-1])), 'Show video before registration; keep the library accessible');
@@ -104,7 +104,10 @@ const reads = html.match(/id="bai-viet-thuc-te"[\s\S]*?<\/section>/u)?.[0] || ''
 assert.match(work,/Ba nghề mỏ làm những việc gì/);
 assert.equal((work.match(/Xem chi tiết nghề/g)||[]).length,3);
 assert.match(work,/554\/HD-CĐTKV/);
-assert.equal((reads.match(/<li><a href=/g)||[]).length,3);
+assert.equal((reads.match(/<li(?: class="home-story-feature")?><a href=/g)||[]).length,3);
+assert.match(html, /class="home-watch-to-work" href="#nghe-dang-tuyen"/);
+assert.match(reads, /home-story-feature[^>]*><a href="\/chon-kcn-hay-lam-mo\//);
+assert.equal((reads.match(/<img[^>]+loading="lazy"/g)||[]).length,2);
 assert.match(reads,/chon-kcn-hay-lam-mo/);
 assert.match(reads,/ia-rdeh-gia-lai-con-duong-den-vung-mo/);
 assert.match(reads,/quang-ngai-hanh-trinh-den-vung-mo-quang-ninh/);
