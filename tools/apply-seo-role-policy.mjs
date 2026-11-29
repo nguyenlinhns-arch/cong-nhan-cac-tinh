@@ -112,12 +112,12 @@ function setPaidIntent(file) {
 
 function setJobIntent(file) {
   let html = normalizeIncome(mustRead(file));
-  html = html.replace(/<title>[^<]*<\/title>/i, '<title>Việc làm công nhân mỏ hầm lò Quảng Ninh | 3 nghề 2026</title>');
+  html = html.replace(/<title>[^<]*<\/title>/i, '<title>Việc làm công nhân mỏ hầm lò Quảng Ninh | 3 nghề, tuyển liên tục</title>');
   html = html.replace(/<meta name="description" content="[^"]*">/i, '<meta name="description" content="Thông tin việc làm công nhân mỏ hầm lò tại Quảng Ninh: 3 nghề khai thác, xây dựng và cơ điện mỏ; người chưa có kinh nghiệm được đào tạo trước khi nhận việc.">');
-  html = html.replace(/<meta property="og:title" content="[^"]*">/i, '<meta property="og:title" content="Việc làm công nhân mỏ hầm lò Quảng Ninh 2026">');
-  html = html.replace(/<meta name="twitter:title" content="[^"]*">/i, '<meta name="twitter:title" content="Việc làm công nhân mỏ hầm lò Quảng Ninh 2026">');
+  html = html.replace(/<meta property="og:title" content="[^"]*">/i, '<meta property="og:title" content="Việc làm công nhân mỏ hầm lò Quảng Ninh – tuyển liên tục">');
+  html = html.replace(/<meta name="twitter:title" content="[^"]*">/i, '<meta name="twitter:title" content="Việc làm công nhân mỏ hầm lò Quảng Ninh – tuyển liên tục">');
   html = html.replace(/<h1 id="job-title">[\s\S]*?<\/h1>/i, '<h1 id="job-title">Việc làm công nhân mỏ hầm lò Quảng Ninh: <br><em>3 nghề</em>, đào tạo từ đầu</h1>');
-  html = html.replace(/"name":"Tuyển công nhân mỏ, thợ lò tại Quảng Ninh năm 2026"/i, '"name":"Việc làm công nhân mỏ hầm lò Quảng Ninh năm 2026"');
+  html = html.replace(/"name":"Tuyển công nhân mỏ, thợ lò tại Quảng Ninh năm 2026"/i, '"name":"Việc làm công nhân mỏ hầm lò Quảng Ninh"');
   html = html.replace(/"dateModified":"[^"]*"/i, `"dateModified":"${MODIFIED_DATE}"`);
   html = html.replace(/"lastReviewed":"[^"]*"/i, `"lastReviewed":"${REVIEW_DATE}"`);
   html = html.replace(
@@ -137,7 +137,7 @@ function setJobIntent(file) {
     `$1Thu nhập ${INCOME} ${INCOME_CONDITION}.$2`
   );
 
-  const breadcrumb = '<nav class="breadcrumb" aria-label="Đường dẫn trang"><a href="../../">Trang chủ</a><span>›</span><strong>Việc làm ngành mỏ 2026</strong></nav>';
+  const breadcrumb = '<nav class="breadcrumb" aria-label="Đường dẫn trang"><a href="../../">Trang chủ</a><span>›</span><strong>Việc làm ngành mỏ</strong></nav>';
   const organicLink = '<p class="job-organic-parent"><a href="/">Xem trang tuyển thợ mỏ, thợ lò Quảng Ninh →</a></p>';
   if (!html.includes('job-organic-parent') && html.includes(breadcrumb)) {
     html = html.replace(breadcrumb, `${breadcrumb}\n    ${organicLink}`);

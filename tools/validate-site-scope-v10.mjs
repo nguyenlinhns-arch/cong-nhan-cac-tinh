@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { isHomeV12 } from "./home-v12.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const site = path.join(root, "tuyen-tho-mo");
@@ -24,7 +25,8 @@ const requireText = (content, text, label) => {
 };
 
 const home = read("index.html");
-requireText(home, `Xem ${priorityCount} địa bàn ưu tiên →`, "Trang chủ");
+// Trang chủ v12 không có mục tuyển theo tỉnh (anh Linh bỏ 29/11).
+if (!isHomeV12(home)) requireText(home, `Xem ${priorityCount} địa bàn ưu tiên →`, "Trang chủ");
 if (/Xem đủ \d+ tỉnh, thành/.test(home)) errors.push("Trang chủ: còn nhãn 'Xem đủ ... tỉnh, thành' gây hiểu nhầm phạm vi ưu tiên là toàn quốc");
 
 const jobs = read("viec-lam-nganh-than/index.html");
