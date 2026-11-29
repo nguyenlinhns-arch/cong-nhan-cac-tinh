@@ -58,17 +58,43 @@
     syncQueue();
   }
   const search = filter?.querySelector('input');
+  const province = root.querySelector('[data-tkv-province]');
+  const count = root.querySelector('[data-tkv-count]');
   if (search) {
     filter.hidden = false;
     const fold = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('đ','d');
-    const labels = cards.map(card => fold(card.dataset.tkvTitle || card.querySelector('span').textContent));
-    search.addEventListener('input', () => {
-      const terms = fold(search.value).trim().split(/\s+/).filter(Boolean);
-      cards.forEach((card,index) => { card.hidden = !terms.every(term => labels[index].includes(term)); });
-      if (empty) empty.hidden = cards.some(card => !card.hidden);
+    const words = text => fold(text).replace(/[^a-z0-9]+/g,' ').trim();
+    const groups = new Map(Array.from(province?.options || [], option => [
+      option.value, option.textContent.split(' · ')[0],
+    ]));
+    const labels = cards.map(card => {
+      const title = card.querySelector('span');
+      const group = groups.get(card.dataset.g) || '';
+      if (group) title.dataset.region = group.split(' (')[0];
+      return ' '+words((card.dataset.tkvTitle || title.textContent) + ' ' + group)+' ';
+    });
+    function filterQueue() {
+      const query = words(search.value);
+      const terms = query.split(' ').filter(Boolean);
+      const provinceValue = province?.value || '';
+      const inProvince = card => !provinceValue || card.dataset.g === provinceValue;
+      const phrase = ' '+query+' ';
+      const hasPhrase = terms.length > 1 &&
+        cards.some((card,index) => inProvince(card) && labels[index].includes(phrase));
+      let visible = 0;
+      cards.forEach((card,index) => {
+        card.hidden = !inProvince(card) || (hasPhrase ? !labels[index].includes(phrase) :
+          !terms.every(term => labels[index].includes(term)));
+        if (!card.hidden) visible++;
+      });
+      if (count) count.textContent = visible + ' video';
+      if (empty) empty.hidden = visible > 0;
       rail.scrollTo({top:0,left:0,behavior:'instant'});
       syncQueue();
-    });
+    }
+    search.addEventListener('input', filterQueue);
+    province?.addEventListener('change', filterQueue);
+    if (search.value || province?.value) filterQueue();
   }
   const playbackMeasured = new Set();
   let current, generation = 0, timeout, player, apiPromise;

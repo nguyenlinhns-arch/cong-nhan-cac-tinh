@@ -90,7 +90,6 @@ for (const marker of ["home-video-facade", "home-video-facade__play", "focus-vis
 }
 const optimizedHomeImages = [
   ["/assets/home-video-rail/tkv-tho-lo-13500-poster.jpg", "1672", "941", "lazy"],
-  ["/assets/home-video-rail/thumbs/cNKyZWaPYN8.jpg", "320", "180", "lazy"],
   ["/assets/video-thumbnails/youtube-xW92UBKmWok.jpg", "480", "360", "lazy"],
   ["/assets/video-thumbnails/youtube-6MJLc5mBhsA.jpg", "320", "180", "lazy"],
   ["/assets/vinacomin-tho-lo-tieu-bieu-pham-dinh-duan.webp", "1200", "736", "eager"],
@@ -215,6 +214,7 @@ const budgets = {
   "landing-recruitment.css": 36_000,
   "assets/vendor/web-vitals-6.0.1.iife.js": 10_000,
   "index.html": 90_000,
+  "recruitment-alignment.css": 9_000,
   "home-critical.css": 18_000,
 };
 for (const [relative, limit] of Object.entries(budgets)) {

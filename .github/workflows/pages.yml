@@ -93,6 +93,7 @@ jobs:
           node tools/generate-seo-library.mjs
           node tools/build-verification-portal.mjs
           node tools/generate-news-sitemap.mjs
+          node tools/group-home-video-library.mjs --check
           node tools/build-worker-first-home.mjs
           node tools/enhance-home-copy-actions.mjs
           node tools/enhance-contact-authority-seo.mjs
@@ -225,6 +226,10 @@ jobs:
         run: |
           node tools/publish-work-video-articles.mjs
           node tools/publish-work-video-articles.mjs --check
+      - name: Align public recruitment layouts
+        run: |
+          node tools/publish-recruitment-alignment.mjs
+          node tools/publish-recruitment-alignment.mjs --check
       - uses: actions/upload-pages-artifact@v3
         with:
           # Publish the recruitment portal at the custom-domain root.
@@ -306,6 +311,9 @@ jobs:
                 && ! grep -Fq 'home-library__card--latest' "$html_file" \
                 && grep -Fq '/home-critical.css?v=3' "$html_file" \
                 && grep -Fq '/home-content.css?v=4' "$html_file" \
+                && grep -Fq '/recruitment-alignment.css?v=1' "$html_file" \
+                && grep -Fq 'href="#chon-video"' "$html_file" \
+                && grep -Fq 'data-tkv-count role="status">93 video' "$html_file" \
                 && grep -Fq '/mobile-core.js?v=1' "$html_file" \
                 && grep -Fq 'class="home-province-quick"' "$html_file" \
                 && grep -Fq 'id="home-kcn-video"' "$html_file" \

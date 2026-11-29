@@ -8,7 +8,7 @@ const root = path.resolve(import.meta.dirname, '..');
 const read = name => fs.readFileSync(path.join(root, 'tuyen-tho-mo', name), 'utf8');
 const html = read('index.html');
 const head = html.split('</head>')[0];
-assert.match(html, /class="home-hero-video-link" href="#hanh-trinh-tu-que" data-pin-featured/, 'The hero photo opens the featured video or links to the video guide without JavaScript');
+assert.match(html, /class="home-hero-video-link" href="#chon-video"/, 'The hero photo links to the province library even without JavaScript');
 assert.doesNotMatch(html, /home-editor-reading|home-article-shortcut/, "Keep the landing page free of the removed reading block");
 const app = read('viec-lam/cong-nhan-mo-ham-lo-quang-ninh/index.html');
 assert.ok(app.includes('<h2 id="apply-title">Đăng ký học nghề mỏ</h2>'));
@@ -45,7 +45,7 @@ assert(content.includes('.site-header .header-inner'), 'Full responsive header r
 assert(Buffer.byteLength(critical) <= 18000, 'Keep existing critical CSS budget');
 
 const editorial = read('recruitment-home.css');
-assert(html.includes('/recruitment-home.css?v=18'), 'Homepage editorial surface must invalidate older overrides');
+assert(html.includes('/recruitment-home.css?v=19'), 'Homepage editorial surface must invalidate older overrides');
 assert.match(html, /<div class="home-v6-income">\s*<small>[^<]+<\/small>\s*<p><strong>20–25 triệu\/tháng<\/strong> <span>khi hoàn thành định mức lao động<\/span><\/p>\s*<\/div>/, "Keep the income amount and its qualification visible together");
 const homepageOrder = ['thuc-te','tu-van','nghe-dang-tuyen','tu-kiem-tra','thong-tin','kho-noi-dung'].map(id => html.indexOf(`id="${id}"`));
 assert(homepageOrder.every((at,index) => at >= 0 && (index === 0 || at > homepageOrder[index-1])), 'Show video before registration; keep the library accessible');

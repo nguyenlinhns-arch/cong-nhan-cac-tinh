@@ -901,8 +901,6 @@ html:root .home-v6 #tu-kiem-tra .worker-check__choices input:not(:checked)+span{
  html:root body .home-v6 .home-v6-hero[data-recruitment-entry] .home-v6-hero__visual{max-width:525px}
 }
 
-/* Only the opening clip uses this report cover; keep its lettering clear. */
-.home-watch-main .tkv-video__cover-link[data-tkv-pick="cNKyZWaPYN8"] .tkv-video__play{left:26%;top:67%}
 .home-watch-main:not(:has(.tkv-video__cover-link[data-tkv-pick="cNKyZWaPYN8"])) .home-watch-cover-source{display:none}
 
 /* Keep the original photo and make its purpose clear without a new section. */

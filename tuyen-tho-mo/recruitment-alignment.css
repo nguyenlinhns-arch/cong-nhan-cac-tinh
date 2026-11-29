@@ -1,0 +1,171 @@
+/* One reading grid. Narrow prose and embedded registration remain deliberate. */
+:root{
+  --recruitment-gutter:clamp(18px,3.2vw,48px);
+  --recruitment-line:min(1160px,calc(100% - 2 * var(--recruitment-gutter)));
+  --recruitment-section:clamp(28px,5vw,60px);
+  --recruitment-ad-gutter:max(var(--recruitment-gutter),calc((100% - 1160px)/2));
+}
+
+html:root .home-v6{--home-reading:var(--recruitment-line)}
+html:root .home-v6 #home-admissions-hero .home-v6-hero__grid,
+html:root .home-v6 .home-field>.container,
+html:root .home-v6 .landing-details-full>summary,
+html:root .home-v6 .landing-detail-links{
+  width:var(--recruitment-line)!important;max-width:none!important;
+  margin-inline:auto!important;padding-inline:0;
+}
+html:root .home-v6 #dang-ky :is(.landing-apply__intro,.landing-apply,.worker-register__grid){
+  width:min(760px,var(--recruitment-line))!important;padding-inline:0;
+}
+html:root .home-v6 .tkv-video__inner{padding-inline:0}
+@media(min-width:761px){
+  #hanh-trinh-tu-que .home-pin-grid{gap:clamp(22px,3.2vw,40px)}
+  #hanh-trinh-tu-que .home-pin__copy{padding-top:clamp(10px,2vw,30px)}
+}
+#thuc-te .home-watch-layout{column-gap:clamp(18px,2.75vw,34px);row-gap:12px}
+#thuc-te .home-watch-current{
+  margin:0;min-height:44px;align-items:center;align-content:center;
+  font-size:clamp(.9rem,1.5vw,1.025rem);line-height:1.45;overflow-wrap:anywhere
+}
+#thuc-te .home-watch-foot{margin:0;align-self:start}
+#thuc-te .home-watch-foot a{
+  border:1px solid var(--home-rule);border-radius:8px;padding-inline:12px;
+}
+#thuc-te .home-watch-foot a:hover{background:var(--d-mid);border-color:var(--d-strong)}
+#thuc-te .tkv-video__cover-link[data-tkv-pick="cNKyZWaPYN8"] .tkv-video__play{
+  inset:auto auto clamp(10px,2.1vw,24px) clamp(10px,2.1vw,24px);
+  transform:none;display:inline-flex;align-items:center;gap:8px;
+  width:auto;aspect-ratio:auto;min-height:44px;padding:6px 12px;
+  font-size:.87rem;font-weight:800;border:1px solid #f4ddb6;border-radius:8px;
+}
+#thuc-te .tkv-video__play svg{width:15px;height:17px;flex:none}
+#thuc-te .tkv-video__cover-link:not([data-tkv-pick="cNKyZWaPYN8"]) .tkv-video__play svg{
+  width:19px;height:21px;
+}
+#thuc-te .home-watch-queue__head{margin:0;min-height:44px}
+#thuc-te .home-playlist-filter:not([hidden]){margin:8px 0 6px}
+#thuc-te .home-watch-queue__head h3 span{font-variant-numeric:tabular-nums}
+#thuc-te .home-watch-queue .tkv-video__rail a{overflow-wrap:anywhere}
+#thuc-te .home-watch-queue .tkv-video__rail a[aria-current=true] .home-rail-title::after{content:none}
+#thuc-te .home-watch-queue .tkv-video__rail a[aria-current=true] .home-rail-thumb::after{content:none}
+
+@media(min-width:841px){
+  #thuc-te .home-watch-layout{
+    grid-template-columns:minmax(0,1fr) minmax(268px,31%);
+    grid-template-rows:auto auto;align-items:stretch;
+  }
+  #thuc-te .home-watch-main{grid-column:1;grid-row:1/3;display:grid;grid-template-rows:subgrid}
+  #thuc-te .tkv-video__stage{grid-row:1}
+  #thuc-te .home-watch-meta{grid-row:2;min-width:0;align-self:start}
+  #thuc-te .home-watch-queue{
+    grid-column:2;grid-row:1;contain:size;min-height:0;
+    display:flex;flex-direction:column;
+  }
+  #thuc-te .home-watch-queue .tkv-video__rail{
+    flex:1 1 0;min-height:0;max-height:none;
+    scrollbar-gutter:stable;padding-inline-end:5px;
+    border-block-end:1px solid var(--home-rule);
+  }
+  #thuc-te .home-watch-queue .tkv-video__rail a{
+    grid-template-columns:clamp(72px,7vw,102px) minmax(0,1fr);
+    gap:10px;padding:7px 5px;line-height:1.4;
+  }
+  #thuc-te .home-watch-queue .tkv-video__rail a:first-child{margin-top:0}
+  #thuc-te .home-watch-queue .tkv-video__rail a>span{
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  #thuc-te .home-watch-foot{grid-column:2;grid-row:2;justify-content:flex-start}
+}
+@media(max-width:840px){
+  #thuc-te .home-watch-current{min-height:0;margin-top:8px}
+  #thuc-te .home-watch-queue{
+    border-block-start:1px solid var(--home-rule);padding-top:8px;
+  }
+  #thuc-te .home-watch-queue .tkv-video__rail{
+    grid-auto-columns:calc((100% - 20px)/3);gap:10px;align-items:stretch;
+  }
+  #thuc-te .home-watch-queue .tkv-video__rail a{
+    padding:5px 4px 8px;min-height:44px;border-radius:6px;border-color:transparent;
+  }
+  #thuc-te .home-watch-queue .tkv-video__rail a[aria-current=true]{border-color:var(--d-mark)}
+  #thuc-te .home-watch-foot{justify-content:flex-start}
+}
+@media(max-width:580px){
+  #thuc-te .home-watch-queue .tkv-video__rail{grid-auto-columns:calc((100% - 10px)/2)}
+  #thuc-te .home-watch-queue .tkv-video__rail a>span{
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+    font-size:.8rem;
+  }
+}
+
+/* Underlying recruitment routes retain their own visual identity and content. */
+html:root body:not(:has(.home-funnel)) :is(
+  main>.verification-page__hero>.container,main>.verification-page__section>.container,
+  .network-wrap,.payroll-container
+){
+  width:var(--recruitment-line)!important;max-width:none!important;
+  margin-inline:auto!important;padding-inline:0;
+}
+html:root:not([data-embedded-apply]) body :is(
+  .site-header>.header-inner,.network-header>.network-header__inner,.payroll-header>.payroll-header__inner,
+  .site-footer>.footer-grid,.site-footer>.footer-bottom,.site-footer>.footer-inner,.article-hero .hero-inner,.article-layout
+){
+  width:var(--recruitment-line)!important;max-width:none!important;
+  margin-inline:auto!important;padding-inline:0!important;
+}
+html:root .ads-landing :is(.ads-top,.ads-breadcrumb,.ads-hero,.ads-section){
+  padding-inline:var(--recruitment-ad-gutter);
+}
+html:root :is(.network-section,.payroll-main,.verification-page__section,.job-section,.local-overview,.local-benefits){
+  padding-block:var(--recruitment-section);
+}
+html:root :is(.job-hero,.local-hero,.verification-page__hero,.network-hero,.payroll-hero,.ads-hero) h1{
+  text-wrap:balance;overflow-wrap:break-word;
+}
+html:root :is(.verification-card,.network-card,.payroll-company-card,.job-section article,.local-overview article){
+  min-width:0;
+}
+html:root :is(.tkv-video-hero,.tkv-video-library,.fanpage-page-hero,.fanpage-page-main,.proof-video-library){
+  padding-inline:var(--recruitment-ad-gutter);
+}
+html:root :is(.tkv-video-library,.fanpage-page-main,.proof-video-library){
+  padding-block:var(--recruitment-section);
+}
+html:root :is(.tkv-recruitment-cta,.fanpage-page-cta){margin-inline:var(--recruitment-ad-gutter)}
+html:root :is(.fanpage-page-hero,.tkv-video-hero) h1{
+  font-size:clamp(2rem,5vw,3.5rem);line-height:1.12;letter-spacing:-.03em;text-wrap:balance;
+}
+
+/* Province library: same controls and reading edge on desktop and mobile. */
+#chon-video{scroll-margin-block-start:88px}
+#chon-video:focus-visible{outline:2px solid var(--d-strong);outline-offset:5px;border-radius:4px}
+#chon-video .home-playlist-filter:not([hidden]){
+  display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:6px;
+}
+#chon-video .home-playlist-filter select{
+  min-width:0;width:100%;min-height:44px;padding:6px 6px;
+  color:#f4f0e6;background:#19241d;border:1px solid #53645a;
+  border-radius:6px;color-scheme:dark;font:inherit;font-size:.83rem;
+  overflow:hidden;text-overflow:ellipsis;
+}
+#chon-video .home-playlist-filter input{min-width:0;padding-inline:8px}
+#chon-video .tkv-video__rail a>span[data-region]::before{
+  display:block;content:attr(data-region);color:var(--d-strong);
+  font-size:.74rem;font-weight:680;line-height:1.35;
+}
+#chon-video .tkv-video__rail a[aria-current=true]>span::after{content:none}
+@media(max-width:840px){
+  #chon-video .tkv-video__rail a{gap:5px}
+}
+
+/* The original jobs and locality templates have no inner containers. */
+html:root:not([data-embedded-apply]) body:has(main>:is(.job-hero,.local-hero)) .site-header[data-header]{
+  padding-inline:var(--recruitment-ad-gutter)!important;
+}
+html:not([data-embedded-apply]) main:has(>:is(.job-hero,.local-hero))>:is(
+  .job-hero,.local-hero,.job-trust,.trust-strip--local,.section,.final-cta
+){padding-inline:var(--recruitment-ad-gutter)!important}
+html:root main:has(>:is(.job-hero,.local-hero))>:is(.breadcrumb,.job-organic-parent){
+  width:var(--recruitment-line)!important;max-width:none!important;padding-inline:0!important;
+}
+html:root .contact-authority__section{padding-block:var(--recruitment-section)}

@@ -1,0 +1,165 @@
+{
+  "policy": "Nhóm theo quê quán hoặc địa bàn chính mà video nêu. Không lấy tỉnh nơi công ty đặt trụ sở làm quê quán. Giữ tên gốc của video; các tỉnh cũ có thể tìm theo tên cũ trong tiêu đề hoặc bộ lọc.",
+  "boundarySource": "https://congbao.chinhphu.vn/van-ban/nghi-quyet-so-202-2025-qh15-45050.htm",
+  "featuredSeparate": "cNKyZWaPYN8",
+  "groups": [
+    {
+      "label": "Cao Bằng",
+      "ids": [
+        "Y5skQm8A1ho",
+        "Wx2OhVo93yI",
+        "HEbRzOni6eM",
+        "zToUqyT8sOo"
+      ]
+    },
+    {
+      "label": "Điện Biên",
+      "ids": [
+        "xW92UBKmWok",
+        "AFMr1_gAybo"
+      ]
+    },
+    {
+      "label": "Gia Lai",
+      "ids": [
+        "9DjYfc6Q1m0",
+        "ASk-68jvGJM"
+      ]
+    },
+    {
+      "label": "Hà Tĩnh",
+      "ids": [
+        "n3Y3snnBJGk",
+        "YssP5Azns10"
+      ]
+    },
+    {
+      "label": "Hải Phòng",
+      "alias": "Hải Dương cũ",
+      "ids": [
+        "5r5ZrdWSoHk",
+        "cd-qZ60hatY"
+      ]
+    },
+    {
+      "label": "Hưng Yên",
+      "alias": "Thái Bình cũ",
+      "ids": [
+        "ZLCtLuE-0BI",
+        "PcYFE4ewDdg"
+      ]
+    },
+    {
+      "label": "Lai Châu",
+      "ids": [
+        "XNMQwM_5fyI",
+        "LWFm2ZfPvq0",
+        "HDs7h_EEf-Y",
+        "pumVxfhCFaY",
+        "eGX_ToQ4LJ8"
+      ]
+    },
+    {
+      "label": "Lạng Sơn",
+      "ids": [
+        "F5LkoBtqkII",
+        "V8ZX4W6eQ_c",
+        "keCBAgoR9l0"
+      ]
+    },
+    {
+      "label": "Lào Cai",
+      "alias": "Yên Bái cũ",
+      "ids": [
+        "DafkstceRgk",
+        "LvXynzTJ5E4",
+        "gJ5E1JkUS8c",
+        "H9sdBcb3rzc",
+        "p4ZCzuIiXYo",
+        "YV_ny-DLBC0",
+        "rwcp31x8eQE"
+      ]
+    },
+    {
+      "label": "Nghệ An",
+      "ids": [
+        "bWUDKQ1r6xA",
+        "uPLUcoFN1cU",
+        "hO1oZWlUB3M",
+        "y4wAbHK6AfM",
+        "pDJXUAIy2Is"
+      ]
+    },
+    {
+      "label": "Quảng Ngãi",
+      "ids": [
+        "0kWCKhpw5B8",
+        "W6Nx2oLgpA4"
+      ]
+    },
+    {
+      "label": "Quảng Ninh",
+      "ids": [
+        "RVQRdLzlASU",
+        "oQ20ORu-FE0"
+      ]
+    },
+    {
+      "label": "Quảng Trị",
+      "ids": [
+        "cpeiTxtJKu4",
+        "fCXQ2TxYl8Q"
+      ]
+    },
+    {
+      "label": "Sơn La",
+      "ids": [
+        "h4zuijHumME",
+        "7i-hlu2Ol7Y",
+        "Hg_SuunbnDI",
+        "FCzojc0oimo",
+        "hJEQtlTcphc"
+      ]
+    },
+    {
+      "label": "Thái Nguyên",
+      "alias": "Bắc Kạn cũ",
+      "ids": [
+        "RIbTaxJpcW8",
+        "uI4x6FZa60s",
+        "BN7NHpHFE40",
+        "3niMyQ6c0vw",
+        "KJz_6MbaaW0"
+      ]
+    },
+    {
+      "label": "Thanh Hóa",
+      "ids": [
+        "ts41cqu7r9c",
+        "TIDiY-Nuo_4"
+      ]
+    },
+    {
+      "label": "Tuyên Quang",
+      "alias": "Hà Giang cũ",
+      "ids": [
+        "l0MFR1SNey8",
+        "TGNBuwkIfYw",
+        "m3tCzqIg_e0",
+        "3NmEHrzmxbw",
+        "o3v5mRAslUc"
+      ]
+    }
+  ],
+  "otherLabel": "Video chuyên đề & khác",
+  "otherFeatured": "6MJLc5mBhsA",
+  "additionalSources": {
+    "7i-hlu2Ol7Y": "https://baoquangninh.vn/nguoi-tho-mo-nguoi-chien-si-o-than-duong-huy-post2485269.html",
+    "hJEQtlTcphc": "https://baoquangninh.vn/nguoi-tho-mo-nguoi-chien-si-o-than-duong-huy-post2485269.html",
+    "V8ZX4W6eQ_c": "https://www.thanthongnhat.vn/tin-tuc-tkv/dam-bao-du-nhan-luc-cho-san-xuat-than-ham-lo-13909.html",
+    "H9sdBcb3rzc": "https://baoquangninh.vn/suc-hut-tu-nghe-tho-lo-post3330512.html",
+    "5r5ZrdWSoHk": "https://thanthongnhat.vn/tin-san-xuat/gia-dinh-tho-lo-tieu-bieu-giai-doan-2021-2023-cua-cong-doan-tkv-12845.html",
+    "cd-qZ60hatY": "https://thanthongnhat.vn/tin-san-xuat/gia-dinh-tho-lo-tieu-bieu-giai-doan-2021-2023-cua-cong-doan-tkv-12845.html",
+    "rwcp31x8eQE": "https://uongbi.gov.vn/chuyen-nhung-nguoi-doi-doi-tu-nghe-mo-p13n70427.html"
+  }
+}
