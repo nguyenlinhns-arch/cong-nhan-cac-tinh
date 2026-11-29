@@ -1,4 +1,8 @@
 import fs from "node:fs";
+import { isHomeV12, skipHomeV12 } from "./home-v12.mjs";
+
+if (isHomeV12()) skipHomeV12("validate-home-province-reels-facade");
+else {
 
 const reelsSource = fs.readFileSync("tuyen-tho-mo/home-province-reels.js", "utf8");
 const journeySource = fs.readFileSync("tuyen-tho-mo/home-worker-journey.js", "utf8");
@@ -51,4 +55,6 @@ if (errors.length) {
     clickToLoad: true,
     errors: 0,
   }, null, 2));
+}
+
 }

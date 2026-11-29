@@ -1,6 +1,10 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
+import { isHomeV12, skipHomeV12 } from "./home-v12.mjs";
+
+if (isHomeV12()) skipHomeV12("test-home-screening-privacy");
+else {
 const read=p=>fs.readFileSync(`tuyen-tho-mo/${p}`,'utf8');
 const scripts=['worker-info-finder.js','home-worker-journey.js','journey-optimizer.js'];
 for(const p of scripts)new vm.Script(read(p),{filename:p});
@@ -58,3 +62,5 @@ assert.throws(()=>assertConditionAction('<form data-verification-condition-form>
 assert.throws(()=>assertConditionAction('<main>Missing form</main>'));
 assert(read('homepage-redesign-critical.css').includes('.home-v6-facts span{font-size:13px;'));
 console.log(JSON.stringify({status:'passed',checks:['incomplete focus','pass CTA','review Zalo','repeat answers','pass-to-incomplete resets CTA','fresh-state legacy URL/attribution sanitized','reduced-motion result scroll','storage denied','legacy screening cleanup','no outcome analytics','legacy event ignored','actual submission event preserved','CSS starts immediately','CSS without JavaScript','accurate CTA/news labels','mobile explanatory font source']},null,2));
+
+}

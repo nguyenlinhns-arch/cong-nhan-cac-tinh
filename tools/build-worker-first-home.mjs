@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { isHomeV12, skipHomeV12 } from "./home-v12.mjs";
 
 // v11: the committed homepage is now the canonical authored surface. The old
 // base64 renderer is kept as an audit artifact, but it encoded stale literal
@@ -7,6 +8,9 @@ import path from "node:path";
 // CSS here; downstream enhancers and validators remain authoritative for the
 // rendered homepage.
 await import("./build-home-css.mjs");
+
+if (isHomeV12()) skipHomeV12("build-worker-first-home");
+else {
 
 const root = path.resolve(import.meta.dirname, "..");
 const file = path.join(root, "tuyen-tho-mo", "index.html");
@@ -62,3 +66,4 @@ console.log(JSON.stringify({
   homeCriticalCss: "/home-critical.css?v=3",
   homeContentCss: "/home-content.css?v=4",
 }, null, 2));
+}

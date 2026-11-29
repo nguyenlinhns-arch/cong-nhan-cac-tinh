@@ -1,5 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
+import { isHomeV12, skipHomeV12 } from "./home-v12.mjs";
+
+if (isHomeV12()) skipHomeV12("home-field-report-entry-v9");
+else {
 
 const file = path.resolve("tuyen-tho-mo", "index.html");
 let html = fs.readFileSync(file, "utf8");
@@ -40,3 +44,5 @@ console.log(JSON.stringify({
   link: "/phong-su/",
   schemaHasPart: true,
 }, null, 2));
+
+}

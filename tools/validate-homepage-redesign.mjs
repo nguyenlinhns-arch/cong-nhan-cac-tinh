@@ -1,5 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
+import { isHomeV12, skipHomeV12 } from "./home-v12.mjs";
+
+if (isHomeV12()) skipHomeV12("validate-homepage-redesign");
+else {
 
 const root = path.resolve("tuyen-tho-mo");
 const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
@@ -138,3 +142,5 @@ console.log(JSON.stringify({
   sampleErrors: errors.slice(0, 20),
 }, null, 2));
 if (errors.length) process.exitCode = 1;
+
+}

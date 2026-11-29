@@ -151,6 +151,7 @@ jobs:
           node tools/validate-training-duration-copy.mjs --normalize-localities
           node tools/validate-home-copy-actions.mjs
           node tools/validate-homepage-redesign.mjs
+          node tools/validate-home-v12.mjs
           node tools/validate-top-block-hotfix.mjs
           node tools/validate-content-network.mjs
           node tools/validate-article-ctas.mjs
@@ -306,38 +307,25 @@ jobs:
               && curl --fail --silent --show-error --location --max-time 20 "${LIVE_URL}giai-dap-nghe-mo/?run=${GITHUB_SHA}" -o "$daily_seo_hub_file" \
               && curl --fail --silent --show-error --location --max-time 20 "${LIVE_URL}giai-dap-nghe-mo/lo-trinh-di-lam-mo-than-quang-ninh-tu-dang-ky-den-nhan-viec/?run=${GITHUB_SHA}" -o "$daily_seo_article_file" \
               && curl --fail --silent --show-error --location --max-time 20 "${LIVE_URL}daily-seo-articles.json?run=${GITHUB_SHA}" -o "$daily_seo_json_file"; then
-              if grep -Fq 'class="home-funnel"' "$html_file" \
-                && grep -Fq 'Video và bảng lương thực tế' "$html_file" \
-                && ! grep -Fq 'home-library__card--latest' "$html_file" \
-                && grep -Fq '/home-critical.css?v=3' "$html_file" \
-                && grep -Fq '/home-content.css?v=4' "$html_file" \
-                && grep -Fq '/recruitment-alignment.css?v=1' "$html_file" \
-                && grep -Fq 'href="#chon-video"' "$html_file" \
-                && grep -Fq 'class="header-cta home-header-video" href="#chon-video"' "$html_file" \
-                && grep -Fq 'data-tkv-browse-next hidden' "$html_file" \
-                && grep -Fq 'id="bai-viet-thuc-te"' "$html_file" \
-                && grep -Fq 'career-work-source' "$html_file" \
-                && grep -Fq 'data-tkv-count role="status">93 video' "$html_file" \
-                && grep -Fq '/mobile-core.js?v=1' "$html_file" \
-                && grep -Fq 'class="home-province-quick"' "$html_file" \
-                && grep -Fq 'id="home-kcn-video"' "$html_file" \
-                && grep -Fq 'facebook.com%2Freel%2F1145886217664123' "$html_file" \
-                && grep -Fq 'id="nghe-dang-tuyen"' "$html_file" \
+              if grep -Fq 'data-home="v12"' "$html_file" \
+                && grep -Fq 'Tuyển liên tục · Quảng Ninh' "$html_file" \
+                && grep -Fq 'id="viec"' "$html_file" \
+                && grep -Fq 'id="quyen-loi"' "$html_file" \
+                && grep -Fq 'id="quy-trinh"' "$html_file" \
+                && grep -Fq 'id="video"' "$html_file" \
+                && grep -Fq 'id="cau-chuyen"' "$html_file" \
+                && grep -Fq 'id="tin-tuc"' "$html_file" \
+                && grep -Fq 'href="tel:+84963048585"' "$html_file" \
+                && grep -Fq 'href="https://zalo.me/0963048585"' "$html_file" \
+                && grep -Fq 'href="/viec-lam/cong-nhan-mo-ham-lo-quang-ninh/#dang-ky"' "$html_file" \
                 && grep -Fq '/viec-lam/ky-thuat-co-dien-mo-ham-lo-quang-ninh/' "$html_file" \
-                && grep -Fq 'home-v6-mobile-contact' "$html_file" \
-                && grep -Fq 'id="kho-noi-dung"' "$html_file" \
-                && grep -Fq 'id="tu-kiem-tra"' "$html_file" \
-                && grep -F 'data-form-fallback' "$html_file" | grep -Fq 'href="/viec-lam/cong-nhan-mo-ham-lo-quang-ninh/#dang-ky"' \
-                && grep -Fq 'class="home-field-topic" id="home-kcn-video"' "$html_file" \
-                && grep -Fq 'class="home-field-topic" id="tuyen-sinh-tai-cac-tinh"' "$html_file" \
-                && grep -Fq 'class="home-field-topic" id="don-hoc-sinh-nhap-hoc"' "$html_file" \
-                && grep -Fq 'HỌC 2 THÁNG' "$html_file" \
+                && grep -Fq '/analytics.js?v=6' "$html_file" \
+                && ! grep -Fq 'noindex' "$html_file" \
+                && grep -Fq '"@type": "JobPosting"' "$html_file" \
                 && grep -Fq '["Kỹ thuật khai thác mỏ hầm lò", "2 tháng"]' "$application_file" \
                 && grep -Fq '["Kỹ thuật xây dựng mỏ hầm lò", "2 tháng"]' "$application_file" \
                 && grep -Fq '["Kỹ thuật cơ điện mỏ hầm lò", "10 tháng"]' "$application_file" \
                 && grep -Fq 'if (delivery.saved && !attempt.leadTracked)' "$application_file" \
-                && grep -Fq 'data-open-site-search' "$html_file" \
-                && grep -Fq '/worker-info-finder.js?v=4' "$html_file" \
                 && grep -Fq '20–25 triệu/tháng' "$html_file" \
                 && grep -Fq 'khi hoàn thành định mức lao động' "$html_file" \
                 && grep -Fq '/site-search.js?v=1' "$core_file" \

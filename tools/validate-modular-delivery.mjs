@@ -2,6 +2,7 @@ import "./test-home-screening-privacy.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import { isHomeV12 } from "./home-v12.mjs";
 
 await import("./normalize-search-current-facts-v11.mjs");
 
@@ -77,10 +78,13 @@ for (const weight of weights) if (![400, 700, 800].includes(weight)) errors.push
 const fontFiles = fs.readdirSync(path.join(root, "assets", "fonts")).filter((name) => name.endsWith(".woff2"));
 if (fontFiles.length !== 6) errors.push(`Font: cần đúng 6 tệp WOFF2, hiện có ${fontFiles.length}`);
 
+// Trang chủ v12 được kiểm bằng tools/validate-home-v12.mjs.
+if (!isHomeV12()) {
 const home = read("index.html");
 for (const marker of ["/home-critical.css?v=3", "/home-content.css?v=4", "/mobile-core.js?v=1", ">Kiểm tra điều kiện</a>", "button button-brief"]) requireText(home, marker, "Trang chủ");
 for (const oldAsset of ["/landing-recruitment.css", "/publication-polish.css", "/mobile-ux.css", "/mobile-ux.js", "/site-shell-20260803.css"]) {
   if (home.includes(oldAsset)) errors.push(`Trang chủ: còn tải lớp CSS/JS riêng ${oldAsset}`);
+}
 }
 
 let htmlCount = 0;

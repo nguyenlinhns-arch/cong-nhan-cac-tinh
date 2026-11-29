@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { isHomeV12 } from "./home-v12.mjs";
 
 const root = path.resolve("tuyen-tho-mo");
 const base = "https://thaylinhtuyenthomo.vn";
@@ -167,9 +168,10 @@ for (const file of htmlFiles) {
   if (!description) errors.push(`${relative}: missing meta description`);
   if (!viewport.includes("width=device-width") || !viewport.includes("viewport-fit=cover")) errors.push(`${relative}: viewport must support mobile width and safe-area insets`);
   else mobileViewportPages += 1;
-  if (mobileStyles.length !== 1) errors.push(`${relative}: must load exactly ${expectedMobileStyle}`);
+  // Trang chủ v12 dùng CSS nội tuyến (không home-critical.css/mobile-core.css).
+  if (mobileStyles.length !== 1 && !(relative === "index.html" && isHomeV12(html))) errors.push(`${relative}: must load exactly ${expectedMobileStyle}`);
   else if (isAdsLanding && mobileScripts.length !== 0) errors.push(`${relative}: Ads landing must not load /mobile-core.js`);
-  else if (!isAdsLanding && (mobileScripts.length !== 1 || mobileScripts[0]?.src !== "/mobile-core.js?v=1")) errors.push(`${relative}: must load exactly /mobile-core.js?v=1`);
+  else if (!isAdsLanding && !(relative === "index.html" && isHomeV12(html)) && (mobileScripts.length !== 1 || mobileScripts[0]?.src !== "/mobile-core.js?v=1")) errors.push(`${relative}: must load exactly /mobile-core.js?v=1`);
   else mobileAssetVersionPages += 1;
   if (canonicalLinks.length !== 1) errors.push(`${relative}: expected exactly one canonical, got ${canonicalLinks.length}`);
   if (canonical !== expectedCanonical) errors.push(`${relative}: canonical ${canonical || "missing"} must be ${expectedCanonical}`);

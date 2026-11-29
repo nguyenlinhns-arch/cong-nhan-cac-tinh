@@ -1,5 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
+import { isHomeV12, skipHomeV12 } from "./home-v12.mjs";
+
+if (isHomeV12()) skipHomeV12("validate-home-field-report-entry-v9");
+else {
 
 const html = fs.readFileSync(path.resolve("tuyen-tho-mo", "index.html"), "utf8");
 const errors = [];
@@ -22,3 +26,5 @@ console.log(JSON.stringify({
   sampleErrors: errors,
 }, null, 2));
 if (errors.length) process.exitCode = 1;
+
+}

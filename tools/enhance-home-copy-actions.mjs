@@ -1,6 +1,10 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { isHomeV12, skipHomeV12 } from "./home-v12.mjs";
+
+if (isHomeV12()) skipHomeV12("enhance-home-copy-actions");
+else {
 
 const target = path.resolve("tuyen-tho-mo", "index.html");
 let html = fs.readFileSync(target, "utf8");
@@ -42,3 +46,5 @@ console.log(JSON.stringify({
   beforeSha256,
   afterSha256,
 }, null, 2));
+
+}

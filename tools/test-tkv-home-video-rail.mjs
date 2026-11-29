@@ -1,6 +1,10 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
+import { isHomeV12, skipHomeV12 } from "./home-v12.mjs";
+
+if (isHomeV12()) skipHomeV12("test-tkv-home-video-rail");
+else {
 const html=fs.readFileSync('tuyen-tho-mo/index.html','utf8');
 const block=html.match(/<section class="home-proof home-proof--early"[\s\S]+?<\/section>/)[0];
 const manifest=JSON.parse(fs.readFileSync('content/home-work-video-playlist.json','utf8'));
@@ -167,3 +171,5 @@ players[0].opts.events.onStateChange({data:1});
 assert.equal(retry.hidden,true);
 assert.equal(notice.hidden,true);
 console.log('PASS: failed and timed-out API loads can retry; fallback stays available until playback');
+
+}

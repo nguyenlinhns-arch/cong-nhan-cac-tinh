@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { isHomeV12 } from "./home-v12.mjs";
 
 const ROOT = process.env.CONTACT_SEO_ROOT
   ? path.resolve(process.env.CONTACT_SEO_ROOT)
@@ -271,6 +272,8 @@ const contactPage = `<!doctype html>
 
 write("tuyen-tho-mo/lien-he-di-lam-mo-than-quang-ninh/index.html", contactPage);
 
+// Trang chủ v12 tự có câu trả lời liên hệ (data-contact-authority-answer); không chèn khối của bố cục cũ.
+if (!isHomeV12()) {
 let home = read("tuyen-tho-mo/index.html");
 // contact-authority.css đã nằm trong home-content.css để không chặn lần vẽ đầu tiên.
 const homeAnswer = `
@@ -289,6 +292,7 @@ home = home.replace(
   `"hasPart":[{"@type":"ContactPage","name":"Đi làm mỏ than Quảng Ninh liên hệ ai?","url":"${CONTACT_URL}"},{"@type":"CollectionPage","name":"Cẩm nang nghề mỏ"`,
 );
 write("tuyen-tho-mo/index.html", home);
+}
 
 let author = read("tuyen-tho-mo/tac-gia/nguyen-tu-linh/index.html");
 author = author

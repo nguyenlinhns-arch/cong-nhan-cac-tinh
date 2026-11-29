@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import {dailyCommunityArticles} from "./daily-community-articles-all.mjs";
+import { isHomeV12 } from "./home-v12.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const site = path.join(root, "tuyen-tho-mo");
@@ -66,11 +67,14 @@ const homepageModifiedDate = maxDate([communityDate, dailyDate, verificationModi
 const homepageReviewDate = maxDate([homepageModifiedDate, recruitmentReviewDate]);
 if (!homepageModifiedDate || !homepageReviewDate) throw new Error("sync-home-freshness: không xác định được độ mới trang chủ");
 
+// Trang chủ v12 không có cặp dateModified/lastReviewed của bố cục cũ; độ mới được khai báo ở các trang nội dung.
+if (!isHomeV12()) {
 let html = fs.readFileSync(homepagePath, "utf8");
 const freshnessPattern = /"dateModified":"\d{4}-\d{2}-\d{2}","lastReviewed":"\d{4}-\d{2}-\d{2}"/;
 if (!freshnessPattern.test(html)) throw new Error("sync-home-freshness: không tìm thấy cặp dateModified/lastReviewed trong schema trang chủ");
 html = html.replace(freshnessPattern, `"dateModified":"${homepageModifiedDate}","lastReviewed":"${homepageReviewDate}"`);
 fs.writeFileSync(homepagePath, html);
+}
 
 // The daily-answer hub and machine feed must describe the newest published
 // answer and explicitly declare the facts version used to normalize policy copy.

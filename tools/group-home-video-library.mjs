@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { isHomeV12, skipHomeV12 } from "./home-v12.mjs";
+
+if (isHomeV12()) skipHomeV12("group-home-video-library");
+else {
 
 const htmlPath = 'tuyen-tho-mo/index.html';
 const readJSON = path => JSON.parse(fs.readFileSync(path, 'utf8'));
@@ -41,3 +45,5 @@ html = html.replace(select,(_all,start,end)=>start+options+end);
 if (process.argv.includes('--check')) assert.equal(html, before, 'Run node tools/group-home-video-library.mjs to refresh the provincial library.');
 else fs.writeFileSync(htmlPath,html);
 console.log(JSON.stringify({videoLibrary:grouped.length,provinceGroups:groups.length-1,provinceVideos:assigned.size,otherVideos:groups.at(-1).ids.length}));
+
+}

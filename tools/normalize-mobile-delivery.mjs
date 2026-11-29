@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { isHomeV12 } from "./home-v12.mjs";
 
 const root = path.resolve("tuyen-tho-mo");
 const FONT_URL = "/fonts.css?v=2";
@@ -214,7 +215,8 @@ for (const file of collectHtml(root)) {
     if (html !== beforeDescription) provinceDescriptionsShortened += 1;
   }
 
-  if (relative === "index.html") {
+  // Trang chủ v12 tự giữ tiêu đề/mô tả/H1 không ghi năm (anh Linh 29/11: tuyển liên tục mọi năm).
+  if (relative === "index.html" && !isHomeV12(html)) {
     const old = html;
     html = normalizeHomepageSeo(html);
     if (html !== old) homepageSeoNormalized += 1;

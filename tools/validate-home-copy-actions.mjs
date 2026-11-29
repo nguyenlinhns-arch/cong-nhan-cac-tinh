@@ -1,6 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import { isHomeV12, skipHomeV12 } from "./home-v12.mjs";
+
+if (isHomeV12()) skipHomeV12("validate-home-copy-actions");
+else {
 
 const home = fs.readFileSync(path.resolve("tuyen-tho-mo", "index.html"), "utf8");
 const script = fs.readFileSync(path.resolve("tuyen-tho-mo", "worker-info-finder.js"), "utf8");
@@ -24,3 +28,5 @@ console.log(JSON.stringify({
 }, null, 2));
 
 if (errors.length) process.exit(1);
+
+}
