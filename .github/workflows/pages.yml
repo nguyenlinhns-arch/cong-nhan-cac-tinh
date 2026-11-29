@@ -321,7 +321,7 @@ jobs:
                 && grep -Fq '/viec-lam/ky-thuat-co-dien-mo-ham-lo-quang-ninh/' "$html_file" \
                 && grep -Fq '/analytics.js?v=6' "$html_file" \
                 && ! grep -Fq 'noindex' "$html_file" \
-                && grep -Fq '"@type": "JobPosting"' "$html_file" \
+                && grep -Eq '"@type": ?"JobPosting"' "$html_file" \
                 && grep -Fq '["Kỹ thuật khai thác mỏ hầm lò", "2 tháng"]' "$application_file" \
                 && grep -Fq '["Kỹ thuật xây dựng mỏ hầm lò", "2 tháng"]' "$application_file" \
                 && grep -Fq '["Kỹ thuật cơ điện mỏ hầm lò", "10 tháng"]' "$application_file" \
