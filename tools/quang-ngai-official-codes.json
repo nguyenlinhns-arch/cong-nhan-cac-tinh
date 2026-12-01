@@ -1,0 +1,386 @@
+{
+  "phường/cam-thanh": {
+    "locality": "Cẩm Thành",
+    "code": "21025"
+  },
+  "phường/dak-bla": {
+    "locality": "Đăk Bla",
+    "code": "23302"
+  },
+  "phường/dak-cam": {
+    "locality": "Đăk Cấm",
+    "code": "23284"
+  },
+  "phường/duc-pho": {
+    "locality": "Đức Phổ",
+    "code": "21439"
+  },
+  "phường/kon-tum": {
+    "locality": "Kon Tum",
+    "code": "23293"
+  },
+  "phường/nghia-lo": {
+    "locality": "Nghĩa Lộ",
+    "code": "21028"
+  },
+  "phường/sa-huynh": {
+    "locality": "Sa Huỳnh",
+    "code": "21478"
+  },
+  "phường/tra-cau": {
+    "locality": "Trà Câu",
+    "code": "21451"
+  },
+  "phường/truong-quang-trong": {
+    "locality": "Trương Quang Trọng",
+    "code": "21172"
+  },
+  "xã/an-phu": {
+    "locality": "An Phú",
+    "code": "21034"
+  },
+  "xã/ba-dinh": {
+    "locality": "Ba Dinh",
+    "code": "21499"
+  },
+  "xã/ba-dong": {
+    "locality": "Ba Động",
+    "code": "21496"
+  },
+  "xã/ba-gia": {
+    "locality": "Ba Gia",
+    "code": "21205"
+  },
+  "xã/ba-to-14116": {
+    "locality": "Ba Tô",
+    "code": "21523"
+  },
+  "xã/ba-to-14628": {
+    "locality": "Ba Tơ",
+    "code": "21484"
+  },
+  "xã/ba-vi": {
+    "locality": "Ba Vì",
+    "code": "21529"
+  },
+  "xã/ba-vinh": {
+    "locality": "Ba Vinh",
+    "code": "21490"
+  },
+  "xã/ba-xa": {
+    "locality": "Ba Xa",
+    "code": "21538"
+  },
+  "xã/binh-chuong": {
+    "locality": "Bình Chương",
+    "code": "21100"
+  },
+  "xã/binh-minh": {
+    "locality": "Bình Minh",
+    "code": "21085"
+  },
+  "xã/binh-son": {
+    "locality": "Bình Sơn",
+    "code": "21040"
+  },
+  "xã/bo-y": {
+    "locality": "Bờ Y",
+    "code": "23377"
+  },
+  "xã/ca-dam": {
+    "locality": "Cà Đam",
+    "code": "21136"
+  },
+  "xã/dak-ha": {
+    "locality": "Đăk Hà",
+    "code": "23500"
+  },
+  "xã/dak-koi": {
+    "locality": "Đăk Kôi",
+    "code": "23485"
+  },
+  "xã/dak-long": {
+    "locality": "Đăk Long",
+    "code": "23368"
+  },
+  "xã/dak-mar": {
+    "locality": "Đăk Mar",
+    "code": "23512"
+  },
+  "xã/dak-mon": {
+    "locality": "Đăk Môn",
+    "code": "23374"
+  },
+  "xã/dak-pek": {
+    "locality": "Đăk Pék",
+    "code": "23341"
+  },
+  "xã/dak-plo": {
+    "locality": "Đăk Plô",
+    "code": "23344"
+  },
+  "xã/dak-pxi": {
+    "locality": "Đăk Pxi",
+    "code": "23504"
+  },
+  "xã/dak-ro-wa": {
+    "locality": "Đăk Rơ Wa",
+    "code": "23332"
+  },
+  "xã/dak-rve": {
+    "locality": "Đăk Rve",
+    "code": "23479"
+  },
+  "xã/dak-sao": {
+    "locality": "Đăk Sao",
+    "code": "23416"
+  },
+  "xã/dak-to": {
+    "locality": "Đăk Tô",
+    "code": "23401"
+  },
+  "xã/dak-to-kan": {
+    "locality": "Đăk Tờ Kan",
+    "code": "23419"
+  },
+  "xã/dak-ui": {
+    "locality": "Đăk Ui",
+    "code": "23510"
+  },
+  "xã/dang-thuy-tram": {
+    "locality": "Đặng Thùy Trâm",
+    "code": "21520"
+  },
+  "xã/dinh-cuong": {
+    "locality": "Đình Cương",
+    "code": "21385"
+  },
+  "xã/dong-son": {
+    "locality": "Đông Sơn",
+    "code": "21109"
+  },
+  "xã/dong-tra-bong": {
+    "locality": "Đông Trà Bồng",
+    "code": "21127"
+  },
+  "xã/duc-nong": {
+    "locality": "Dục Nông",
+    "code": "23383"
+  },
+  "xã/ia-chim": {
+    "locality": "Ia Chim",
+    "code": "23326"
+  },
+  "xã/ia-dal": {
+    "locality": "Ia Đal",
+    "code": "23535"
+  },
+  "xã/ia-toi": {
+    "locality": "Ia Tơi",
+    "code": "23538"
+  },
+  "xã/khanh-cuong": {
+    "locality": "Khánh Cường",
+    "code": "21472"
+  },
+  "xã/kon-braih": {
+    "locality": "Kon Braih",
+    "code": "23497"
+  },
+  "xã/kon-dao": {
+    "locality": "Kon Đào",
+    "code": "23430"
+  },
+  "xã/kon-plong": {
+    "locality": "Kon Plông",
+    "code": "23476"
+  },
+  "xã/lan-phong": {
+    "locality": "Lân Phong",
+    "code": "21433"
+  },
+  "xã/long-phung": {
+    "locality": "Long Phụng",
+    "code": "21409"
+  },
+  "xã/mang-but": {
+    "locality": "Măng Bút",
+    "code": "23455"
+  },
+  "xã/mang-den": {
+    "locality": "Măng Đen",
+    "code": "23473"
+  },
+  "xã/mang-ri": {
+    "locality": "Măng Ri",
+    "code": "23446"
+  },
+  "xã/minh-long": {
+    "locality": "Minh Long",
+    "code": "21361"
+  },
+  "xã/mo-cay": {
+    "locality": "Mỏ Cày",
+    "code": "21421"
+  },
+  "xã/mo-duc": {
+    "locality": "Mộ Đức",
+    "code": "21400"
+  },
+  "xã/mo-rai": {
+    "locality": "Mô Rai",
+    "code": "23536"
+  },
+  "xã/nghia-giang": {
+    "locality": "Nghĩa Giang",
+    "code": "21250"
+  },
+  "xã/nghia-hanh": {
+    "locality": "Nghĩa Hành",
+    "code": "21364"
+  },
+  "xã/ngoc-linh": {
+    "locality": "Ngọc Linh",
+    "code": "23365"
+  },
+  "xã/ngok-bay": {
+    "locality": "Ngọk Bay",
+    "code": "23317"
+  },
+  "xã/ngok-reo": {
+    "locality": "Ngọk Réo",
+    "code": "23515"
+  },
+  "xã/ngok-tu": {
+    "locality": "Ngọk Tụ",
+    "code": "23428"
+  },
+  "xã/nguyen-nghiem": {
+    "locality": "Nguyễn Nghiêm",
+    "code": "21457"
+  },
+  "xã/phuoc-giang": {
+    "locality": "Phước Giang",
+    "code": "21370"
+  },
+  "xã/ro-koi": {
+    "locality": "Rờ Kơi",
+    "code": "23530"
+  },
+  "xã/sa-binh": {
+    "locality": "Sa Bình",
+    "code": "23534"
+  },
+  "xã/sa-loong": {
+    "locality": "Sa Loong",
+    "code": "23392"
+  },
+  "xã/sa-thay": {
+    "locality": "Sa Thầy",
+    "code": "23527"
+  },
+  "xã/son-ha-11300": {
+    "locality": "Sơn Hạ",
+    "code": "21292"
+  },
+  "xã/son-ha-11812": {
+    "locality": "Sơn Hà",
+    "code": "21289"
+  },
+  "xã/son-ky": {
+    "locality": "Sơn Kỳ",
+    "code": "21325"
+  },
+  "xã/son-linh": {
+    "locality": "Sơn Linh",
+    "code": "21307"
+  },
+  "xã/son-mai": {
+    "locality": "Sơn Mai",
+    "code": "21349"
+  },
+  "xã/son-tay": {
+    "locality": "Sơn Tây",
+    "code": "21340"
+  },
+  "xã/son-tay-ha": {
+    "locality": "Sơn Tây Hạ",
+    "code": "21343"
+  },
+  "xã/son-tay-thuong": {
+    "locality": "Sơn Tây Thượng",
+    "code": "21334"
+  },
+  "xã/son-thuy": {
+    "locality": "Sơn Thủy",
+    "code": "21319"
+  },
+  "xã/son-tinh": {
+    "locality": "Sơn Tịnh",
+    "code": "21220"
+  },
+  "xã/tay-tra": {
+    "locality": "Tây Trà",
+    "code": "21154"
+  },
+  "xã/tay-tra-bong": {
+    "locality": "Tây Trà Bồng",
+    "code": "21157"
+  },
+  "xã/thanh-bong": {
+    "locality": "Thanh Bồng",
+    "code": "21124"
+  },
+  "xã/thien-tin": {
+    "locality": "Thiện Tín",
+    "code": "21388"
+  },
+  "xã/tho-phong": {
+    "locality": "Thọ Phong",
+    "code": "21181"
+  },
+  "xã/tinh-khe": {
+    "locality": "Tịnh Khê",
+    "code": "21211"
+  },
+  "xã/tra-bong": {
+    "locality": "Trà Bồng",
+    "code": "21115"
+  },
+  "xã/tra-giang": {
+    "locality": "Trà Giang",
+    "code": "21244"
+  },
+  "xã/truong-giang": {
+    "locality": "Trường Giang",
+    "code": "21196"
+  },
+  "xã/tu-mo-rong": {
+    "locality": "Tu Mơ Rông",
+    "code": "23425"
+  },
+  "xã/tu-nghia": {
+    "locality": "Tư Nghĩa",
+    "code": "21235"
+  },
+  "xã/van-tuong": {
+    "locality": "Vạn Tường",
+    "code": "21061"
+  },
+  "xã/ve-giang": {
+    "locality": "Vệ Giang",
+    "code": "21238"
+  },
+  "xã/xop": {
+    "locality": "Xốp",
+    "code": "23356"
+  },
+  "xã/ya-ly": {
+    "locality": "Ya Ly",
+    "code": "23548"
+  },
+  "đặc khu/ly-son": {
+    "locality": "Lý Sơn",
+    "code": "21548"
+  }
+}

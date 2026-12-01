@@ -245,6 +245,8 @@ jobs:
           install -D -m 0644 "$source" "$target"
       - name: Publish reviewed homepage after existing validation
         run: node tools/publish-home-scroll-r6.mjs
+      - name: Apply verified Quang Ngai locality codes without changing routes
+        run: node tools/apply-quang-ngai-official-codes.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           # Publish the recruitment portal at the custom-domain root.
