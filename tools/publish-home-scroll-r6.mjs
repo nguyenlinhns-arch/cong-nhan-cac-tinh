@@ -38,6 +38,24 @@ one('</main><footer>', '</main><footer id="lien-he">');
 one('<b>Thầy Linh · Tuyển Thợ Mỏ</b><p>Trường Cao đẳng Than – Khoáng sản Việt Nam</p>', '<b>Thầy Linh · Tuyển Thợ Mỏ</b><p>Trường Cao đẳng Than – Khoáng sản Việt Nam</p><p><a href="/lien-he-di-lam-mo-than-quang-ninh/">Đầu mối tư vấn</a> · <a href="tel:+84963048585" data-contact="phone" data-context="footer">Gọi 096 304 8585</a> · <a href="https://zalo.me/0963048585" data-contact="zalo" data-context="footer">Zalo</a></p>');
 one('Thông tin tuyển dụng</a></div></div></footer>','Thông tin tuyển dụng</a><a href="/cam-nang-nghe-mo/">Cẩm nang nghề mỏ</a><a href="/tin-nganh-than/">Tin ngành Than</a></div></div></footer>');
 one('</style>\n<link', '.foot-inner>div{min-width:0}.foot-inner a{overflow-wrap:anywhere}\n</style>\n<link');
+// Restore V12 funnel semantics without reporting raw search terms or autoplay as a click.
+const messenger=(context)=>'<a href="https://m.me/thaylinhtuyenthomo" target="_blank" rel="noopener" data-contact="messenger" data-context="'+context+'">Messenger</a>';
+one('Mở biểu mẫu chính thức nếu không thấy nội dung</a></p>','Mở biểu mẫu chính thức nếu không thấy nội dung</a> · '+messenger('home-register')+'</p>');
+one('data-context="footer">Zalo</a></p>','data-context="footer">Zalo</a> · '+messenger('footer')+'</p>');
+one('  const reset=()=>{',
+    '  function trackVideo(name,payload){\n'+
+    '    payload.page_path=location.pathname;\n'+
+    '    if(typeof window.tlTrack==="function")window.tlTrack(name,payload);\n'+
+    '    else (window.tlTrackingQueue=window.tlTrackingQueue||[]).push([name,payload]);\n'+
+    '  }\n'+
+    '  let filterTimer;\n'+
+    '  const reset=()=>{');
+one('    visible=8;render();','    visible=8;render();\n'+
+    '    clearTimeout(filterTimer);\n'+
+    '    filterTimer=setTimeout(()=>trackVideo("video_filter",{province:province.value||"all",has_query:query.value.trim()?1:0}),1200);');
+one('    active={button:b,panel,slot,mount};','    active={button:b,panel,slot,mount};\n    trackVideo("video_play",{video_id:id,video_title:title});');
+one("    skipped.add(stage);drop(reason);","    skipped.add(stage);drop(reason);choose();");
+assert.equal((page.match(/data-contact="messenger"/g)||[]).length,2);
 const ids=[...page.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
 assert.equal(new Set(ids).size,ids.length,"Duplicate HTML ID");
 for(const id of ["viec","quyen-loi","quy-trinh","video","cau-chuyen","tin-tuc","dang-ky","tu-van","ho-so","hoi-dap","lien-he","chon-video"])assert.ok(ids.includes(id),id);
