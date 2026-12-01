@@ -4,7 +4,7 @@
     "province": "https://raw.githubusercontent.com/vietmap-company/vietnam_administrative_address/refs/heads/main/admin_new/province.json",
     "locality": "https://raw.githubusercontent.com/vietmap-company/vietnam_administrative_address/refs/heads/main/admin_new/ward.json"
   },
-  "generated_at": "2026-11-30T01:55:29.533Z",
+  "generated_at": "2026-12-01T09:22:52.518Z",
   "communes": 3321,
   "duplicate_name_groups": 8,
   "legacy_district_names": 0,
