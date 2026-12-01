@@ -1,0 +1,1576 @@
+{
+  "quang-ngai": {
+    "phường/cam-thanh": {
+      "locality": "Cẩm Thành",
+      "code": "21025"
+    },
+    "phường/dak-bla": {
+      "locality": "Đăk Bla",
+      "code": "23302"
+    },
+    "phường/dak-cam": {
+      "locality": "Đăk Cấm",
+      "code": "23284"
+    },
+    "phường/duc-pho": {
+      "locality": "Đức Phổ",
+      "code": "21439"
+    },
+    "phường/kon-tum": {
+      "locality": "Kon Tum",
+      "code": "23293"
+    },
+    "phường/nghia-lo": {
+      "locality": "Nghĩa Lộ",
+      "code": "21028"
+    },
+    "phường/sa-huynh": {
+      "locality": "Sa Huỳnh",
+      "code": "21478"
+    },
+    "phường/tra-cau": {
+      "locality": "Trà Câu",
+      "code": "21451"
+    },
+    "phường/truong-quang-trong": {
+      "locality": "Trương Quang Trọng",
+      "code": "21172"
+    },
+    "xã/an-phu": {
+      "locality": "An Phú",
+      "code": "21034"
+    },
+    "xã/ba-dinh": {
+      "locality": "Ba Dinh",
+      "code": "21499"
+    },
+    "xã/ba-dong": {
+      "locality": "Ba Động",
+      "code": "21496"
+    },
+    "xã/ba-gia": {
+      "locality": "Ba Gia",
+      "code": "21205"
+    },
+    "xã/ba-to-14116": {
+      "locality": "Ba Tô",
+      "code": "21523"
+    },
+    "xã/ba-to-14628": {
+      "locality": "Ba Tơ",
+      "code": "21484"
+    },
+    "xã/ba-vi": {
+      "locality": "Ba Vì",
+      "code": "21529"
+    },
+    "xã/ba-vinh": {
+      "locality": "Ba Vinh",
+      "code": "21490"
+    },
+    "xã/ba-xa": {
+      "locality": "Ba Xa",
+      "code": "21538"
+    },
+    "xã/binh-chuong": {
+      "locality": "Bình Chương",
+      "code": "21100"
+    },
+    "xã/binh-minh": {
+      "locality": "Bình Minh",
+      "code": "21085"
+    },
+    "xã/binh-son": {
+      "locality": "Bình Sơn",
+      "code": "21040"
+    },
+    "xã/bo-y": {
+      "locality": "Bờ Y",
+      "code": "23377"
+    },
+    "xã/ca-dam": {
+      "locality": "Cà Đam",
+      "code": "21136"
+    },
+    "xã/dak-ha": {
+      "locality": "Đăk Hà",
+      "code": "23500"
+    },
+    "xã/dak-koi": {
+      "locality": "Đăk Kôi",
+      "code": "23485"
+    },
+    "xã/dak-long": {
+      "locality": "Đăk Long",
+      "code": "23368"
+    },
+    "xã/dak-mar": {
+      "locality": "Đăk Mar",
+      "code": "23512"
+    },
+    "xã/dak-mon": {
+      "locality": "Đăk Môn",
+      "code": "23374"
+    },
+    "xã/dak-pek": {
+      "locality": "Đăk Pék",
+      "code": "23341"
+    },
+    "xã/dak-plo": {
+      "locality": "Đăk Plô",
+      "code": "23344"
+    },
+    "xã/dak-pxi": {
+      "locality": "Đăk Pxi",
+      "code": "23504"
+    },
+    "xã/dak-ro-wa": {
+      "locality": "Đăk Rơ Wa",
+      "code": "23332"
+    },
+    "xã/dak-rve": {
+      "locality": "Đăk Rve",
+      "code": "23479"
+    },
+    "xã/dak-sao": {
+      "locality": "Đăk Sao",
+      "code": "23416"
+    },
+    "xã/dak-to": {
+      "locality": "Đăk Tô",
+      "code": "23401"
+    },
+    "xã/dak-to-kan": {
+      "locality": "Đăk Tờ Kan",
+      "code": "23419"
+    },
+    "xã/dak-ui": {
+      "locality": "Đăk Ui",
+      "code": "23510"
+    },
+    "xã/dang-thuy-tram": {
+      "locality": "Đặng Thùy Trâm",
+      "code": "21520"
+    },
+    "xã/dinh-cuong": {
+      "locality": "Đình Cương",
+      "code": "21385"
+    },
+    "xã/dong-son": {
+      "locality": "Đông Sơn",
+      "code": "21109"
+    },
+    "xã/dong-tra-bong": {
+      "locality": "Đông Trà Bồng",
+      "code": "21127"
+    },
+    "xã/duc-nong": {
+      "locality": "Dục Nông",
+      "code": "23383"
+    },
+    "xã/ia-chim": {
+      "locality": "Ia Chim",
+      "code": "23326"
+    },
+    "xã/ia-dal": {
+      "locality": "Ia Đal",
+      "code": "23535"
+    },
+    "xã/ia-toi": {
+      "locality": "Ia Tơi",
+      "code": "23538"
+    },
+    "xã/khanh-cuong": {
+      "locality": "Khánh Cường",
+      "code": "21472"
+    },
+    "xã/kon-braih": {
+      "locality": "Kon Braih",
+      "code": "23497"
+    },
+    "xã/kon-dao": {
+      "locality": "Kon Đào",
+      "code": "23430"
+    },
+    "xã/kon-plong": {
+      "locality": "Kon Plông",
+      "code": "23476"
+    },
+    "xã/lan-phong": {
+      "locality": "Lân Phong",
+      "code": "21433"
+    },
+    "xã/long-phung": {
+      "locality": "Long Phụng",
+      "code": "21409"
+    },
+    "xã/mang-but": {
+      "locality": "Măng Bút",
+      "code": "23455"
+    },
+    "xã/mang-den": {
+      "locality": "Măng Đen",
+      "code": "23473"
+    },
+    "xã/mang-ri": {
+      "locality": "Măng Ri",
+      "code": "23446"
+    },
+    "xã/minh-long": {
+      "locality": "Minh Long",
+      "code": "21361"
+    },
+    "xã/mo-cay": {
+      "locality": "Mỏ Cày",
+      "code": "21421"
+    },
+    "xã/mo-duc": {
+      "locality": "Mộ Đức",
+      "code": "21400"
+    },
+    "xã/mo-rai": {
+      "locality": "Mô Rai",
+      "code": "23536"
+    },
+    "xã/nghia-giang": {
+      "locality": "Nghĩa Giang",
+      "code": "21250"
+    },
+    "xã/nghia-hanh": {
+      "locality": "Nghĩa Hành",
+      "code": "21364"
+    },
+    "xã/ngoc-linh": {
+      "locality": "Ngọc Linh",
+      "code": "23365"
+    },
+    "xã/ngok-bay": {
+      "locality": "Ngọk Bay",
+      "code": "23317"
+    },
+    "xã/ngok-reo": {
+      "locality": "Ngọk Réo",
+      "code": "23515"
+    },
+    "xã/ngok-tu": {
+      "locality": "Ngọk Tụ",
+      "code": "23428"
+    },
+    "xã/nguyen-nghiem": {
+      "locality": "Nguyễn Nghiêm",
+      "code": "21457"
+    },
+    "xã/phuoc-giang": {
+      "locality": "Phước Giang",
+      "code": "21370"
+    },
+    "xã/ro-koi": {
+      "locality": "Rờ Kơi",
+      "code": "23530"
+    },
+    "xã/sa-binh": {
+      "locality": "Sa Bình",
+      "code": "23534"
+    },
+    "xã/sa-loong": {
+      "locality": "Sa Loong",
+      "code": "23392"
+    },
+    "xã/sa-thay": {
+      "locality": "Sa Thầy",
+      "code": "23527"
+    },
+    "xã/son-ha-11300": {
+      "locality": "Sơn Hạ",
+      "code": "21292"
+    },
+    "xã/son-ha-11812": {
+      "locality": "Sơn Hà",
+      "code": "21289"
+    },
+    "xã/son-ky": {
+      "locality": "Sơn Kỳ",
+      "code": "21325"
+    },
+    "xã/son-linh": {
+      "locality": "Sơn Linh",
+      "code": "21307"
+    },
+    "xã/son-mai": {
+      "locality": "Sơn Mai",
+      "code": "21349"
+    },
+    "xã/son-tay": {
+      "locality": "Sơn Tây",
+      "code": "21340"
+    },
+    "xã/son-tay-ha": {
+      "locality": "Sơn Tây Hạ",
+      "code": "21343"
+    },
+    "xã/son-tay-thuong": {
+      "locality": "Sơn Tây Thượng",
+      "code": "21334"
+    },
+    "xã/son-thuy": {
+      "locality": "Sơn Thủy",
+      "code": "21319"
+    },
+    "xã/son-tinh": {
+      "locality": "Sơn Tịnh",
+      "code": "21220"
+    },
+    "xã/tay-tra": {
+      "locality": "Tây Trà",
+      "code": "21154"
+    },
+    "xã/tay-tra-bong": {
+      "locality": "Tây Trà Bồng",
+      "code": "21157"
+    },
+    "xã/thanh-bong": {
+      "locality": "Thanh Bồng",
+      "code": "21124"
+    },
+    "xã/thien-tin": {
+      "locality": "Thiện Tín",
+      "code": "21388"
+    },
+    "xã/tho-phong": {
+      "locality": "Thọ Phong",
+      "code": "21181"
+    },
+    "xã/tinh-khe": {
+      "locality": "Tịnh Khê",
+      "code": "21211"
+    },
+    "xã/tra-bong": {
+      "locality": "Trà Bồng",
+      "code": "21115"
+    },
+    "xã/tra-giang": {
+      "locality": "Trà Giang",
+      "code": "21244"
+    },
+    "xã/truong-giang": {
+      "locality": "Trường Giang",
+      "code": "21196"
+    },
+    "xã/tu-mo-rong": {
+      "locality": "Tu Mơ Rông",
+      "code": "23425"
+    },
+    "xã/tu-nghia": {
+      "locality": "Tư Nghĩa",
+      "code": "21235"
+    },
+    "xã/van-tuong": {
+      "locality": "Vạn Tường",
+      "code": "21061"
+    },
+    "xã/ve-giang": {
+      "locality": "Vệ Giang",
+      "code": "21238"
+    },
+    "xã/xop": {
+      "locality": "Xốp",
+      "code": "23356"
+    },
+    "xã/ya-ly": {
+      "locality": "Ya Ly",
+      "code": "23548"
+    },
+    "đặc khu/ly-son": {
+      "locality": "Lý Sơn",
+      "code": "21548"
+    }
+  },
+  "thanh-hoa": {
+    "phường/bim-son": {
+      "locality": "Bỉm Sơn",
+      "code": "14812"
+    },
+    "phường/dao-duy-tu": {
+      "locality": "Đào Duy Từ",
+      "code": "16609"
+    },
+    "phường/dong-quang": {
+      "locality": "Đông Quang",
+      "code": "16417"
+    },
+    "phường/dong-son": {
+      "locality": "Đông Sơn",
+      "code": "16378"
+    },
+    "phường/dong-tien": {
+      "locality": "Đông Tiến",
+      "code": "15853"
+    },
+    "phường/hac-thanh": {
+      "locality": "Hạc Thành",
+      "code": "14797"
+    },
+    "phường/hai-binh": {
+      "locality": "Hải Bình",
+      "code": "16645"
+    },
+    "phường/hai-linh": {
+      "locality": "Hải Lĩnh",
+      "code": "16597"
+    },
+    "phường/ham-rong": {
+      "locality": "Hàm Rồng",
+      "code": "14758"
+    },
+    "phường/nam-sam-son": {
+      "locality": "Nam Sầm Sơn",
+      "code": "16516"
+    },
+    "phường/nghi-son": {
+      "locality": "Nghi Sơn",
+      "code": "16654"
+    },
+    "phường/ngoc-son": {
+      "locality": "Ngọc Sơn",
+      "code": "16576"
+    },
+    "phường/nguyet-vien": {
+      "locality": "Nguyệt Viên",
+      "code": "15925"
+    },
+    "phường/quang-phu": {
+      "locality": "Quảng Phú",
+      "code": "16522"
+    },
+    "phường/quang-trung": {
+      "locality": "Quang Trung",
+      "code": "14818"
+    },
+    "phường/sam-son": {
+      "locality": "Sầm Sơn",
+      "code": "16531"
+    },
+    "phường/tan-dan": {
+      "locality": "Tân Dân",
+      "code": "16594"
+    },
+    "phường/tinh-gia": {
+      "locality": "Tĩnh Gia",
+      "code": "16561"
+    },
+    "phường/truc-lam": {
+      "locality": "Trúc Lâm",
+      "code": "16624"
+    },
+    "xã/an-nong": {
+      "locality": "An Nông",
+      "code": "15766"
+    },
+    "xã/ba-dinh": {
+      "locality": "Ba Đình",
+      "code": "16171"
+    },
+    "xã/ba-thuoc": {
+      "locality": "Bá Thước",
+      "code": "14923"
+    },
+    "xã/bat-mot": {
+      "locality": "Bát Mọt",
+      "code": "15607"
+    },
+    "xã/bien-thuong": {
+      "locality": "Biện Thượng",
+      "code": "15382"
+    },
+    "xã/cac-son": {
+      "locality": "Các Sơn",
+      "code": "16591"
+    },
+    "xã/cam-tan": {
+      "locality": "Cẩm Tân",
+      "code": "15178"
+    },
+    "xã/cam-thach": {
+      "locality": "Cẩm Thạch",
+      "code": "15142"
+    },
+    "xã/cam-thuy": {
+      "locality": "Cẩm Thủy",
+      "code": "15127"
+    },
+    "xã/cam-tu": {
+      "locality": "Cẩm Tú",
+      "code": "15148"
+    },
+    "xã/cam-van": {
+      "locality": "Cẩm Vân",
+      "code": "15163"
+    },
+    "xã/co-lung": {
+      "locality": "Cổ Lũng",
+      "code": "14959"
+    },
+    "xã/cong-chinh": {
+      "locality": "Công Chính",
+      "code": "16369"
+    },
+    "xã/dien-lu": {
+      "locality": "Điền Lư",
+      "code": "14950"
+    },
+    "xã/dien-quang": {
+      "locality": "Điền Quang",
+      "code": "14932"
+    },
+    "xã/dinh-hoa": {
+      "locality": "Định Hòa",
+      "code": "15448"
+    },
+    "xã/dinh-tan": {
+      "locality": "Định Tân",
+      "code": "15457"
+    },
+    "xã/dong-luong": {
+      "locality": "Đồng Lương",
+      "code": "15058"
+    },
+    "xã/dong-thanh": {
+      "locality": "Đông Thành",
+      "code": "16033"
+    },
+    "xã/dong-tien": {
+      "locality": "Đồng Tiến",
+      "code": "15724"
+    },
+    "xã/giao-an": {
+      "locality": "Giao An",
+      "code": "15043"
+    },
+    "xã/ha-long": {
+      "locality": "Hà Long",
+      "code": "15274"
+    },
+    "xã/ha-trung": {
+      "locality": "Hà Trung",
+      "code": "15271"
+    },
+    "xã/hau-loc": {
+      "locality": "Hậu Lộc",
+      "code": "16012"
+    },
+    "xã/hien-kiet": {
+      "locality": "Hiền Kiệt",
+      "code": "14896"
+    },
+    "xã/ho-vuong": {
+      "locality": "Hồ Vương",
+      "code": "16138"
+    },
+    "xã/hoa-loc": {
+      "locality": "Hoa Lộc",
+      "code": "16072"
+    },
+    "xã/hoa-quy": {
+      "locality": "Hóa Quỳ",
+      "code": "16186"
+    },
+    "xã/hoang-chau": {
+      "locality": "Hoằng Châu",
+      "code": "15976"
+    },
+    "xã/hoang-giang": {
+      "locality": "Hoằng Giang",
+      "code": "15880"
+    },
+    "xã/hoang-hoa": {
+      "locality": "Hoằng Hóa",
+      "code": "15865"
+    },
+    "xã/hoang-loc": {
+      "locality": "Hoằng Lộc",
+      "code": "15961"
+    },
+    "xã/hoang-phu": {
+      "locality": "Hoằng Phú",
+      "code": "15889"
+    },
+    "xã/hoang-son": {
+      "locality": "Hoằng Sơn",
+      "code": "15910"
+    },
+    "xã/hoang-thanh": {
+      "locality": "Hoằng Thanh",
+      "code": "16000"
+    },
+    "xã/hoang-tien": {
+      "locality": "Hoằng Tiến",
+      "code": "15991"
+    },
+    "xã/hoat-giang": {
+      "locality": "Hoạt Giang",
+      "code": "15286"
+    },
+    "xã/hoi-xuan": {
+      "locality": "Hồi Xuân",
+      "code": "14869"
+    },
+    "xã/hop-tien": {
+      "locality": "Hợp Tiến",
+      "code": "15682"
+    },
+    "xã/kien-tho": {
+      "locality": "Kiên Thọ",
+      "code": "15112"
+    },
+    "xã/kim-tan": {
+      "locality": "Kim Tân",
+      "code": "15187"
+    },
+    "xã/lam-son": {
+      "locality": "Lam Sơn",
+      "code": "15544"
+    },
+    "xã/linh-son": {
+      "locality": "Linh Sơn",
+      "code": "15055"
+    },
+    "xã/linh-toai": {
+      "locality": "Lĩnh Toại",
+      "code": "15298"
+    },
+    "xã/luan-thanh": {
+      "locality": "Luận Thành",
+      "code": "15634"
+    },
+    "xã/luong-son": {
+      "locality": "Lương Sơn",
+      "code": "15628"
+    },
+    "xã/luu-ve": {
+      "locality": "Lưu Vệ",
+      "code": "16438"
+    },
+    "xã/mau-lam": {
+      "locality": "Mậu Lâm",
+      "code": "16249"
+    },
+    "xã/minh-son": {
+      "locality": "Minh Sơn",
+      "code": "15124"
+    },
+    "xã/muong-chanh": {
+      "locality": "Mường Chanh",
+      "code": "14866"
+    },
+    "xã/muong-lat": {
+      "locality": "Mường Lát",
+      "code": "14845"
+    },
+    "xã/muong-ly": {
+      "locality": "Mường Lý",
+      "code": "14854"
+    },
+    "xã/muong-min": {
+      "locality": "Mường Mìn",
+      "code": "15025"
+    },
+    "xã/na-meo": {
+      "locality": "Na Mèo",
+      "code": "15013"
+    },
+    "xã/nam-xuan": {
+      "locality": "Nam Xuân",
+      "code": "14902"
+    },
+    "xã/nga-an": {
+      "locality": "Nga An",
+      "code": "16144"
+    },
+    "xã/nga-son": {
+      "locality": "Nga Sơn",
+      "code": "16093"
+    },
+    "xã/nga-thang": {
+      "locality": "Nga Thắng",
+      "code": "16114"
+    },
+    "xã/ngoc-lac": {
+      "locality": "Ngọc Lặc",
+      "code": "15061"
+    },
+    "xã/ngoc-lien": {
+      "locality": "Ngọc Liên",
+      "code": "15091"
+    },
+    "xã/ngoc-trao": {
+      "locality": "Ngọc Trạo",
+      "code": "15250"
+    },
+    "xã/nguyet-an": {
+      "locality": "Nguyệt Ấn",
+      "code": "15106"
+    },
+    "xã/nhi-son": {
+      "locality": "Nhi Sơn",
+      "code": "14864"
+    },
+    "xã/nhu-thanh": {
+      "locality": "Như Thanh",
+      "code": "16228"
+    },
+    "xã/nhu-xuan": {
+      "locality": "Như Xuân",
+      "code": "16174"
+    },
+    "xã/nong-cong": {
+      "locality": "Nông Cống",
+      "code": "16279"
+    },
+    "xã/phu-le": {
+      "locality": "Phú Lệ",
+      "code": "14878"
+    },
+    "xã/phu-xuan": {
+      "locality": "Phú Xuân",
+      "code": "14890"
+    },
+    "xã/pu-luong": {
+      "locality": "Pù Luông",
+      "code": "14956"
+    },
+    "xã/pu-nhi": {
+      "locality": "Pù Nhi",
+      "code": "14863"
+    },
+    "xã/quan-son": {
+      "locality": "Quan Sơn",
+      "code": "15016"
+    },
+    "xã/quang-binh": {
+      "locality": "Quảng Bình",
+      "code": "16543"
+    },
+    "xã/quang-chieu": {
+      "locality": "Quang Chiểu",
+      "code": "14860"
+    },
+    "xã/quang-chinh": {
+      "locality": "Quảng Chính",
+      "code": "16489"
+    },
+    "xã/quang-ngoc": {
+      "locality": "Quảng Ngọc",
+      "code": "16498"
+    },
+    "xã/quang-ninh": {
+      "locality": "Quảng Ninh",
+      "code": "16540"
+    },
+    "xã/quang-yen": {
+      "locality": "Quảng Yên",
+      "code": "16480"
+    },
+    "xã/quy-loc": {
+      "locality": "Quý Lộc",
+      "code": "15412"
+    },
+    "xã/quy-luong": {
+      "locality": "Quý Lương",
+      "code": "14953"
+    },
+    "xã/sao-vang": {
+      "locality": "Sao Vàng",
+      "code": "15553"
+    },
+    "xã/son-dien": {
+      "locality": "Sơn Điện",
+      "code": "15022"
+    },
+    "xã/son-thuy": {
+      "locality": "Sơn Thủy",
+      "code": "15010"
+    },
+    "xã/tam-chung": {
+      "locality": "Tam Chung",
+      "code": "14848"
+    },
+    "xã/tam-lu": {
+      "locality": "Tam Lư",
+      "code": "15019"
+    },
+    "xã/tam-thanh": {
+      "locality": "Tam Thanh",
+      "code": "15007"
+    },
+    "xã/tan-ninh": {
+      "locality": "Tân Ninh",
+      "code": "15715"
+    },
+    "xã/tan-thanh": {
+      "locality": "Tân Thành",
+      "code": "15661"
+    },
+    "xã/tan-tien": {
+      "locality": "Tân Tiến",
+      "code": "16108"
+    },
+    "xã/tay-do": {
+      "locality": "Tây Đô",
+      "code": "15361"
+    },
+    "xã/thach-binh": {
+      "locality": "Thạch Bình",
+      "code": "15211"
+    },
+    "xã/thach-lap": {
+      "locality": "Thạch Lập",
+      "code": "15085"
+    },
+    "xã/thach-quang": {
+      "locality": "Thạch Quảng",
+      "code": "15199"
+    },
+    "xã/thang-binh": {
+      "locality": "Thăng Bình",
+      "code": "16342"
+    },
+    "xã/thang-loc": {
+      "locality": "Thắng Lộc",
+      "code": "15643"
+    },
+    "xã/thang-loi": {
+      "locality": "Thắng Lợi",
+      "code": "16309"
+    },
+    "xã/thanh-ky": {
+      "locality": "Thanh Kỳ",
+      "code": "16273"
+    },
+    "xã/thanh-phong": {
+      "locality": "Thanh Phong",
+      "code": "16213"
+    },
+    "xã/thanh-quan": {
+      "locality": "Thanh Quân",
+      "code": "16222"
+    },
+    "xã/thanh-vinh": {
+      "locality": "Thành Vinh",
+      "code": "15229"
+    },
+    "xã/thien-phu": {
+      "locality": "Thiên Phủ",
+      "code": "14908"
+    },
+    "xã/thiet-ong": {
+      "locality": "Thiết Ống",
+      "code": "14980"
+    },
+    "xã/thieu-hoa": {
+      "locality": "Thiệu Hóa",
+      "code": "15772"
+    },
+    "xã/thieu-quang": {
+      "locality": "Thiệu Quang",
+      "code": "15796"
+    },
+    "xã/thieu-tien": {
+      "locality": "Thiệu Tiến",
+      "code": "15778"
+    },
+    "xã/thieu-toan": {
+      "locality": "Thiệu Toán",
+      "code": "15820"
+    },
+    "xã/thieu-trung": {
+      "locality": "Thiệu Trung",
+      "code": "15835"
+    },
+    "xã/tho-binh": {
+      "locality": "Thọ Bình",
+      "code": "15667"
+    },
+    "xã/tho-lap": {
+      "locality": "Thọ Lập",
+      "code": "15568"
+    },
+    "xã/tho-long": {
+      "locality": "Thọ Long",
+      "code": "15505"
+    },
+    "xã/tho-ngoc": {
+      "locality": "Thọ Ngọc",
+      "code": "15754"
+    },
+    "xã/tho-phu": {
+      "locality": "Thọ Phú",
+      "code": "15763"
+    },
+    "xã/tho-xuan": {
+      "locality": "Thọ Xuân",
+      "code": "15499"
+    },
+    "xã/thuong-ninh": {
+      "locality": "Thượng Ninh",
+      "code": "16225"
+    },
+    "xã/thuong-xuan": {
+      "locality": "Thường Xuân",
+      "code": "15646"
+    },
+    "xã/tien-trang": {
+      "locality": "Tiên Trang",
+      "code": "16549"
+    },
+    "xã/tong-son": {
+      "locality": "Tống Sơn",
+      "code": "15316"
+    },
+    "xã/trieu-loc": {
+      "locality": "Triệu Lộc",
+      "code": "16021"
+    },
+    "xã/trieu-son": {
+      "locality": "Triệu Sơn",
+      "code": "15664"
+    },
+    "xã/trung-chinh": {
+      "locality": "Trung Chính",
+      "code": "16297"
+    },
+    "xã/trung-ha": {
+      "locality": "Trung Hạ",
+      "code": "15001"
+    },
+    "xã/trung-ly": {
+      "locality": "Trung Lý",
+      "code": "14857"
+    },
+    "xã/trung-son": {
+      "locality": "Trung Sơn",
+      "code": "14875"
+    },
+    "xã/trung-thanh": {
+      "locality": "Trung Thành",
+      "code": "14872"
+    },
+    "xã/truong-lam": {
+      "locality": "Trường Lâm",
+      "code": "16636"
+    },
+    "xã/truong-van": {
+      "locality": "Trường Văn",
+      "code": "16348"
+    },
+    "xã/tuong-linh": {
+      "locality": "Tượng Lĩnh",
+      "code": "16363"
+    },
+    "xã/van-du": {
+      "locality": "Vân Du",
+      "code": "15190"
+    },
+    "xã/van-loc": {
+      "locality": "Vạn Lộc",
+      "code": "16078"
+    },
+    "xã/van-nho": {
+      "locality": "Văn Nho",
+      "code": "14974"
+    },
+    "xã/van-phu": {
+      "locality": "Văn Phú",
+      "code": "15049"
+    },
+    "xã/van-xuan": {
+      "locality": "Vạn Xuân",
+      "code": "15622"
+    },
+    "xã/vinh-loc": {
+      "locality": "Vĩnh Lộc",
+      "code": "15349"
+    },
+    "xã/xuan-binh": {
+      "locality": "Xuân Bình",
+      "code": "16177"
+    },
+    "xã/xuan-chinh": {
+      "locality": "Xuân Chinh",
+      "code": "15658"
+    },
+    "xã/xuan-du": {
+      "locality": "Xuân Du",
+      "code": "16234"
+    },
+    "xã/xuan-hoa": {
+      "locality": "Xuân Hòa",
+      "code": "15520"
+    },
+    "xã/xuan-lap": {
+      "locality": "Xuân Lập",
+      "code": "15592"
+    },
+    "xã/xuan-thai": {
+      "locality": "Xuân Thái",
+      "code": "16258"
+    },
+    "xã/xuan-tin": {
+      "locality": "Xuân Tín",
+      "code": "15574"
+    },
+    "xã/yen-dinh": {
+      "locality": "Yên Định",
+      "code": "15469"
+    },
+    "xã/yen-khuong": {
+      "locality": "Yên Khương",
+      "code": "15031"
+    },
+    "xã/yen-nhan": {
+      "locality": "Yên Nhân",
+      "code": "15610"
+    },
+    "xã/yen-ninh": {
+      "locality": "Yên Ninh",
+      "code": "15442"
+    },
+    "xã/yen-phu": {
+      "locality": "Yên Phú",
+      "code": "15409"
+    },
+    "xã/yen-thang": {
+      "locality": "Yên Thắng",
+      "code": "15034"
+    },
+    "xã/yen-tho": {
+      "locality": "Yên Thọ",
+      "code": "16264"
+    },
+    "xã/yen-truong": {
+      "locality": "Yên Trường",
+      "code": "15421"
+    }
+  },
+  "nghe-an": {
+    "phường/cua-lo": {
+      "locality": "Cửa Lò",
+      "code": "16732"
+    },
+    "phường/hoang-mai": {
+      "locality": "Hoàng Mai",
+      "code": "17110"
+    },
+    "phường/quynh-mai": {
+      "locality": "Quỳnh Mai",
+      "code": "17125"
+    },
+    "phường/tan-mai": {
+      "locality": "Tân Mai",
+      "code": "17128"
+    },
+    "phường/tay-hieu": {
+      "locality": "Tây Hiếu",
+      "code": "17011"
+    },
+    "phường/thai-hoa": {
+      "locality": "Thái Hòa",
+      "code": "16939"
+    },
+    "phường/thanh-vinh": {
+      "locality": "Thành Vinh",
+      "code": "16681"
+    },
+    "phường/truong-vinh": {
+      "locality": "Trường Vinh",
+      "code": "16690"
+    },
+    "phường/vinh-hung": {
+      "locality": "Vinh Hưng",
+      "code": "17920"
+    },
+    "phường/vinh-loc": {
+      "locality": "Vinh Lộc",
+      "code": "16708"
+    },
+    "phường/vinh-phu": {
+      "locality": "Vinh Phú",
+      "code": "16702"
+    },
+    "xã/an-chau": {
+      "locality": "An Châu",
+      "code": "17479"
+    },
+    "xã/anh-son": {
+      "locality": "Anh Sơn",
+      "code": "17329"
+    },
+    "xã/anh-son-dong": {
+      "locality": "Anh Sơn Đông",
+      "code": "17365"
+    },
+    "xã/bac-ly": {
+      "locality": "Bắc Lý",
+      "code": "16819"
+    },
+    "xã/bach-ha": {
+      "locality": "Bạch Hà",
+      "code": "17707"
+    },
+    "xã/bach-ngoc": {
+      "locality": "Bạch Ngọc",
+      "code": "17623"
+    },
+    "xã/bich-hao": {
+      "locality": "Bích Hào",
+      "code": "17818"
+    },
+    "xã/binh-chuan": {
+      "locality": "Bình Chuẩn",
+      "code": "17230"
+    },
+    "xã/binh-minh": {
+      "locality": "Bình Minh",
+      "code": "17515"
+    },
+    "xã/cam-phuc": {
+      "locality": "Cam Phục",
+      "code": "17242"
+    },
+    "xã/cat-ngan": {
+      "locality": "Cát Ngạn",
+      "code": "17728"
+    },
+    "xã/chau-binh": {
+      "locality": "Châu Bình",
+      "code": "16804"
+    },
+    "xã/chau-hong": {
+      "locality": "Châu Hồng",
+      "code": "17044"
+    },
+    "xã/chau-khe": {
+      "locality": "Châu Khê",
+      "code": "17248"
+    },
+    "xã/chau-loc": {
+      "locality": "Châu Lộc",
+      "code": "17056"
+    },
+    "xã/chau-tien": {
+      "locality": "Châu Tiến",
+      "code": "16792"
+    },
+    "xã/chieu-luu": {
+      "locality": "Chiêu Lưu",
+      "code": "16855"
+    },
+    "xã/con-cuong": {
+      "locality": "Con Cuông",
+      "code": "17254"
+    },
+    "xã/dai-dong": {
+      "locality": "Đại Đồng",
+      "code": "17713"
+    },
+    "xã/dai-hue": {
+      "locality": "Đại Huệ",
+      "code": "17944"
+    },
+    "xã/dien-chau": {
+      "locality": "Diễn Châu",
+      "code": "17464"
+    },
+    "xã/do-luong": {
+      "locality": "Đô Lương",
+      "code": "17662"
+    },
+    "xã/dong-hieu": {
+      "locality": "Đông Hiếu",
+      "code": "17017"
+    },
+    "xã/dong-loc": {
+      "locality": "Đông Lộc",
+      "code": "17878"
+    },
+    "xã/dong-thanh": {
+      "locality": "Đông Thành",
+      "code": "17530"
+    },
+    "xã/duc-chau": {
+      "locality": "Đức Châu",
+      "code": "17416"
+    },
+    "xã/giai-lac": {
+      "locality": "Giai Lạc",
+      "code": "17524"
+    },
+    "xã/giai-xuan": {
+      "locality": "Giai Xuân",
+      "code": "17278"
+    },
+    "xã/hai-chau": {
+      "locality": "Hải Châu",
+      "code": "17419"
+    },
+    "xã/hai-loc": {
+      "locality": "Hải Lộc",
+      "code": "17833"
+    },
+    "xã/hanh-lam": {
+      "locality": "Hạnh Lâm",
+      "code": "17722"
+    },
+    "xã/hoa-quan": {
+      "locality": "Hoa Quân",
+      "code": "17770"
+    },
+    "xã/hop-minh": {
+      "locality": "Hợp Minh",
+      "code": "17605"
+    },
+    "xã/hung-chan": {
+      "locality": "Hùng Chân",
+      "code": "16801"
+    },
+    "xã/hung-chau": {
+      "locality": "Hùng Châu",
+      "code": "17395"
+    },
+    "xã/hung-nguyen": {
+      "locality": "Hưng Nguyên",
+      "code": "18001"
+    },
+    "xã/hung-nguyen-nam": {
+      "locality": "Hưng Nguyên Nam",
+      "code": "18028"
+    },
+    "xã/huoi-tu": {
+      "locality": "Huồi Tụ",
+      "code": "16828"
+    },
+    "xã/huu-khuong": {
+      "locality": "Hữu Khuông",
+      "code": "16885"
+    },
+    "xã/huu-kiem": {
+      "locality": "Hữu Kiệm",
+      "code": "16849"
+    },
+    "xã/keng-du": {
+      "locality": "Keng Đu",
+      "code": "16822"
+    },
+    "xã/kim-bang": {
+      "locality": "Kim Bảng",
+      "code": "17791"
+    },
+    "xã/kim-lien": {
+      "locality": "Kim Liên",
+      "code": "17971"
+    },
+    "xã/lam-thanh": {
+      "locality": "Lam Thành",
+      "code": "18040"
+    },
+    "xã/luong-minh": {
+      "locality": "Lượng Minh",
+      "code": "16906"
+    },
+    "xã/luong-son": {
+      "locality": "Lương Sơn",
+      "code": "17641"
+    },
+    "xã/mau-thach": {
+      "locality": "Mậu Thạch",
+      "code": "17239"
+    },
+    "xã/minh-chau": {
+      "locality": "Minh Châu",
+      "code": "17476"
+    },
+    "xã/minh-hop": {
+      "locality": "Minh Hợp",
+      "code": "17071"
+    },
+    "xã/mon-son": {
+      "locality": "Môn Sơn",
+      "code": "17263"
+    },
+    "xã/muong-chong": {
+      "locality": "Mường Chọng",
+      "code": "17089"
+    },
+    "xã/muong-ham": {
+      "locality": "Mường Ham",
+      "code": "17077"
+    },
+    "xã/muong-long": {
+      "locality": "Mường Lống",
+      "code": "16831"
+    },
+    "xã/muong-quang": {
+      "locality": "Mường Quàng",
+      "code": "16774"
+    },
+    "xã/muong-tip": {
+      "locality": "Mường Típ",
+      "code": "16858"
+    },
+    "xã/muong-xen": {
+      "locality": "Mường Xén",
+      "code": "16813"
+    },
+    "xã/my-ly": {
+      "locality": "Mỹ Lý",
+      "code": "16816"
+    },
+    "xã/na-loi": {
+      "locality": "Na Loi",
+      "code": "16834"
+    },
+    "xã/na-ngoi": {
+      "locality": "Na Ngoi",
+      "code": "16870"
+    },
+    "xã/nam-can": {
+      "locality": "Nậm Cắn",
+      "code": "16837"
+    },
+    "xã/nam-dan": {
+      "locality": "Nam Đàn",
+      "code": "17935"
+    },
+    "xã/nga-my": {
+      "locality": "Nga My",
+      "code": "16903"
+    },
+    "xã/nghi-loc": {
+      "locality": "Nghi Lộc",
+      "code": "17827"
+    },
+    "xã/nghia-dan": {
+      "locality": "Nghĩa Đàn",
+      "code": "16941"
+    },
+    "xã/nghia-dong": {
+      "locality": "Nghĩa Đồng",
+      "code": "17284"
+    },
+    "xã/nghia-hanh": {
+      "locality": "Nghĩa Hành",
+      "code": "17326"
+    },
+    "xã/nghia-hung": {
+      "locality": "Nghĩa Hưng",
+      "code": "16972"
+    },
+    "xã/nghia-khanh": {
+      "locality": "Nghĩa Khánh",
+      "code": "17032"
+    },
+    "xã/nghia-lam": {
+      "locality": "Nghĩa Lâm",
+      "code": "16951"
+    },
+    "xã/nghia-loc": {
+      "locality": "Nghĩa Lộc",
+      "code": "17029"
+    },
+    "xã/nghia-mai": {
+      "locality": "Nghĩa Mai",
+      "code": "16975"
+    },
+    "xã/nghia-tho": {
+      "locality": "Nghĩa Thọ",
+      "code": "16969"
+    },
+    "xã/nhan-hoa": {
+      "locality": "Nhân Hòa",
+      "code": "17344"
+    },
+    "xã/nhon-mai": {
+      "locality": "Nhôn Mai",
+      "code": "16882"
+    },
+    "xã/phuc-loc": {
+      "locality": "Phúc Lộc",
+      "code": "17857"
+    },
+    "xã/quan-thanh": {
+      "locality": "Quan Thành",
+      "code": "17569"
+    },
+    "xã/quang-chau": {
+      "locality": "Quảng Châu",
+      "code": "17443"
+    },
+    "xã/quang-dong": {
+      "locality": "Quang Đồng",
+      "code": "17521"
+    },
+    "xã/que-phong": {
+      "locality": "Quế Phong",
+      "code": "16738"
+    },
+    "xã/quy-chau": {
+      "locality": "Quỳ Châu",
+      "code": "16777"
+    },
+    "xã/quy-hop": {
+      "locality": "Quỳ Hợp",
+      "code": "17035"
+    },
+    "xã/quynh-anh": {
+      "locality": "Quỳnh Anh",
+      "code": "17176"
+    },
+    "xã/quynh-luu": {
+      "locality": "Quỳnh Lưu",
+      "code": "17179"
+    },
+    "xã/quynh-phu": {
+      "locality": "Quỳnh Phú",
+      "code": "17212"
+    },
+    "xã/quynh-son": {
+      "locality": "Quỳnh Sơn",
+      "code": "17170"
+    },
+    "xã/quynh-tam": {
+      "locality": "Quỳnh Tam",
+      "code": "17149"
+    },
+    "xã/quynh-thang": {
+      "locality": "Quỳnh Thắng",
+      "code": "17224"
+    },
+    "xã/quynh-van": {
+      "locality": "Quỳnh Văn",
+      "code": "17143"
+    },
+    "xã/son-lam": {
+      "locality": "Sơn Lâm",
+      "code": "17759"
+    },
+    "xã/tam-dong": {
+      "locality": "Tam Đồng",
+      "code": "17743"
+    },
+    "xã/tam-hop": {
+      "locality": "Tam Hợp",
+      "code": "17059"
+    },
+    "xã/tam-quang": {
+      "locality": "Tam Quang",
+      "code": "16933"
+    },
+    "xã/tam-thai": {
+      "locality": "Tam Thái",
+      "code": "16936"
+    },
+    "xã/tan-an": {
+      "locality": "Tân An",
+      "code": "17305"
+    },
+    "xã/tan-chau": {
+      "locality": "Tân Châu",
+      "code": "17488"
+    },
+    "xã/tan-ky": {
+      "locality": "Tân Kỳ",
+      "code": "17266"
+    },
+    "xã/tan-phu": {
+      "locality": "Tân Phú",
+      "code": "17272"
+    },
+    "xã/than-linh": {
+      "locality": "Thần Lĩnh",
+      "code": "17842"
+    },
+    "xã/thanh-binh-tho": {
+      "locality": "Thành Bình Thọ",
+      "code": "17335"
+    },
+    "xã/thien-nhan": {
+      "locality": "Thiên Nhẫn",
+      "code": "17989"
+    },
+    "xã/thong-thu": {
+      "locality": "Thông Thụ",
+      "code": "16744"
+    },
+    "xã/thuan-trung": {
+      "locality": "Thuần Trung",
+      "code": "17689"
+    },
+    "xã/tien-dong": {
+      "locality": "Tiên Đồng",
+      "code": "17287"
+    },
+    "xã/tien-phong": {
+      "locality": "Tiền Phong",
+      "code": "16750"
+    },
+    "xã/tri-le": {
+      "locality": "Tri Lễ",
+      "code": "16756"
+    },
+    "xã/trung-loc": {
+      "locality": "Trung Lộc",
+      "code": "17866"
+    },
+    "xã/tuong-duong": {
+      "locality": "Tương Dương",
+      "code": "16876"
+    },
+    "xã/van-an": {
+      "locality": "Vạn An",
+      "code": "17950"
+    },
+    "xã/van-du": {
+      "locality": "Vân Du",
+      "code": "17560"
+    },
+    "xã/van-hien": {
+      "locality": "Văn Hiến",
+      "code": "17677"
+    },
+    "xã/van-kieu": {
+      "locality": "Văn Kiều",
+      "code": "17854"
+    },
+    "xã/van-tu": {
+      "locality": "Vân Tụ",
+      "code": "17611"
+    },
+    "xã/vinh-tuong": {
+      "locality": "Vĩnh Tường",
+      "code": "17357"
+    },
+    "xã/xuan-lam": {
+      "locality": "Xuân Lâm",
+      "code": "17779"
+    },
+    "xã/yen-hoa": {
+      "locality": "Yên Hòa",
+      "code": "16909"
+    },
+    "xã/yen-na": {
+      "locality": "Yên Na",
+      "code": "16912"
+    },
+    "xã/yen-thanh": {
+      "locality": "Yên Thành",
+      "code": "17506"
+    },
+    "xã/yen-trung": {
+      "locality": "Yên Trung",
+      "code": "18007"
+    },
+    "xã/yen-xuan": {
+      "locality": "Yên Xuân",
+      "code": "17380"
+    }
+  }
+}
