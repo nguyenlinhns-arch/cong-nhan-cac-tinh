@@ -236,6 +236,13 @@ jobs:
           # validThrough = ngày đưa lên web + 12 tháng; lượt chạy hằng ngày giữ tin tuyển luôn còn hạn.
           node tools/publish-rolling-valid-through.mjs
           node tools/publish-rolling-valid-through.mjs --check
+      - name: Copy the standalone noindex design review
+        run: |
+          source="previews/mcv/index.html"
+          target="tuyen-tho-mo/duyet-giao-dien/index.html"
+          grep -q 'data-release="mcv-github-review-20261201"' "$source"
+          grep -q '<meta name="robots" content="noindex,nofollow">' "$source"
+          install -D -m 0644 "$source" "$target"
       - uses: actions/upload-pages-artifact@v3
         with:
           # Publish the recruitment portal at the custom-domain root.
