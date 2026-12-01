@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-content-origin="current-recruitment-policy" lang="vi" data-home="mcv-preview" data-release="mcv-github-review-20261201" data-player-release="mcv-inline-video-20261201" data-editorial-release="mcv-editorial-r3-20261201" data-mobile-release="mcv-mobile-r4-20261201" data-library-release="mcv-library-r5-20261201" data-scroll-release="mcv-scroll-r6-20261201">
+<html data-content-origin="current-recruitment-policy" lang="vi" data-home="mcv-preview" data-release="mcv-github-review-20261201" data-player-release="mcv-inline-video-20261201" data-editorial-release="mcv-editorial-r3-20261201" data-mobile-release="mcv-mobile-r4-20261201" data-library-release="mcv-library-r5-20261201" data-scroll-release="mcv-scroll-r6-20261201" data-experience-release="mcv-r7-20261201">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -103,10 +103,14 @@ dialog{padding:16px;width:min(900px,calc(100% - 28px));max-height:94dvh;overflow
 
 .autoplay-tools{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;color:var(--mute);margin:0 0 14px;font-size:13px}
 .autoplay-tools .button{min-height:44px;font-size:12px;padding-inline:10px}
-.auto-stage{position:relative;min-width:0}
-.auto-stage>.video-cover{min-height:200px}
-.auto-preview{position:absolute;inset:0;z-index:3;background:#0a1118;border-radius:6px;overflow:hidden}
+.auto-stage{position:relative;min-width:0;isolation:isolate}
+.auto-stage>.video-cover{min-height:200px;z-index:1}
+.auto-preview{position:absolute;inset:0;z-index:0;pointer-events:none;background:#0a1118;border-radius:8px;overflow:hidden}
+.auto-stage[data-autoplay-state="playing"] .auto-preview{z-index:2;pointer-events:auto}
 .auto-preview iframe{width:100%;height:100%;border:0;display:block}
+.job-next{display:flex;align-items:center;justify-content:space-between;gap:8px 22px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:28px;padding-top:16px}
+.job-next p{margin:0;color:var(--mute)}.job-next p strong{color:var(--ink)}
+.job-next .link-arrow{margin:0;display:inline-flex;align-items:center;gap:8px;min-height:44px}
 </style>
 <link rel="preload" as="image" href="/assets/vinacomin-tho-lo-tieu-bieu-pham-dinh-duan.webp">
 </head><body>
@@ -205,6 +209,7 @@ dialog{padding:16px;width:min(900px,calc(100% - 28px));max-height:94dvh;overflow
   </div>
 </article>
     </div>
+    <div class="job-next"><p><strong>Chưa biết chọn nghề nào?</strong> Thầy Linh sẽ gọi lại để trao đổi với bạn.</p><a class="link-arrow" href="#dang-ky">Đăng ký tư vấn <span aria-hidden="true">→</span></a></div>
   </div>
 </section><section class="alt" id="quyen-loi" aria-labelledby="h-ql">
   <div class="wrap">
@@ -479,7 +484,7 @@ window.mineVideos=[["Y5skQm8A1ho",7,"Cao Bằng","Thợ lò Dương Văn Lực (
     if(scheduled!==null){clearTimeout(scheduled);scheduled=null;}
     if(!playing)return;
     const item=playing;playing=null;
-    clearTimeout(item.timeout);
+    clearTimeout(item.timeout);clearInterval(item.progress);
     item.button.inert=false;
     if(document.activeElement===item.frame)item.button.focus({preventScroll:true});
     item.mount.remove();
@@ -507,17 +512,19 @@ window.mineVideos=[["Y5skQm8A1ho",7,"Cao Bằng","Thợ lò Dương Văn Lực (
   function start(stage){
     const button=stage.querySelector('button[data-media="yt"]');
     if(!button||!/^[-\w]{11}$/.test(button.dataset.id))return;
+    if(document.activeElement===button){skipped.add(stage);choose();return;}
     const id=button.dataset.id,mount=node('div','auto-preview'),frame=node('iframe');
+    frame.tabIndex=-1;mount.setAttribute('aria-hidden','true');
     frame.title=button.dataset.title;frame.referrerPolicy='strict-origin-when-cross-origin';
     frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
     frame.allowFullscreen=true;
-    const item={stage,mount,frame,button,player:null,timeout:setTimeout(()=>fail(stage,'timeout'),8000)};
+    const item={stage,mount,frame,button,player:null,progress:null,timeout:setTimeout(()=>fail(stage,'timeout'),6500)};
     playing=item;stage.dataset.autoplayState='loading';
     mount.append(frame);
     loadYT().then(YT=>{
       if(playing!==item)return;
       frame.src='https://www.youtube-nocookie.com/embed/'+id+'?enablejsapi=1&playsinline=1&rel=0&origin='+encodeURIComponent(location.origin);
-      stage.append(mount);button.inert=true;
+      stage.append(mount);
       item.player=new YT.Player(frame,{events:{
         onReady(e){
           if(playing!==item)return;
@@ -526,8 +533,17 @@ window.mineVideos=[["Y5skQm8A1ho",7,"Cao Bằng","Thợ lò Dương Văn Lực (
         },
         onStateChange(e){
           if(playing!==item)return;
-          if(e.data===1){stage.dataset.autoplayState='playing';clearTimeout(item.timeout);}
-          else if(e.data===0)fail(stage,'ended');
+          if(e.data===1&&stage.dataset.autoplayState!=='playing'&&item.progress===null){
+            const t0=e.target.getCurrentTime();
+            item.progress=setInterval(()=>{
+              if(playing!==item)return;
+              if(!(e.target.getCurrentTime()>t0+.15))return;
+              if(document.activeElement===button){fail(stage,'keyboard-focus');return;}
+              clearInterval(item.progress);item.progress=null;clearTimeout(item.timeout);
+              button.inert=true;mount.removeAttribute('aria-hidden');frame.removeAttribute('tabindex');
+              stage.dataset.autoplayState='playing';
+            },180);
+          }else if(e.data===0)fail(stage,'ended');
         },
         onError(e){fail(stage,'provider-'+e.data);},
         onAutoplayBlocked(){fail(stage,'browser-blocked');}
