@@ -53,7 +53,7 @@ one('  const reset=()=>{',
 one('    visible=8;render();','    visible=8;render();\n'+
     '    clearTimeout(filterTimer);\n'+
     '    filterTimer=setTimeout(()=>trackVideo("video_filter",{province:province.value||"all",has_query:query.value.trim()?1:0}),1200);');
-one('    active={button:b,panel,slot,mount};','    active={button:b,panel,slot,mount};\n    trackVideo("video_play",{video_id:id,video_title:title});');
+one('    active={button:b,panel,mount};','    active={button:b,panel,mount};\n    trackVideo("video_play",{video_id:id,video_title:title});');
 one("    skipped.add(stage);drop(reason);","    skipped.add(stage);drop(reason);choose();");
 assert.equal((page.match(/data-contact="messenger"/g)||[]).length,2);
 const ids=[...page.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
