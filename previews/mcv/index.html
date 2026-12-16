@@ -27,7 +27,7 @@
 <style>
 </style>
 <link rel="stylesheet" href="/home-r7-base.css?v=1">
-<link rel="stylesheet" href="/home-r7-theme.css?v=5">
+<link rel="stylesheet" href="/home-r7-theme.css?v=6">
 <link rel="preload" as="image" href="/assets/vinacomin-tho-lo-tieu-bieu-pham-dinh-duan.webp">
 </head><body>
 <a class="skip" href="#noi-dung">Đến nội dung chính</a>
@@ -55,7 +55,7 @@
     </div>
     <figure class="fig"><img src="/assets/tu-van/so-do-khai-than.webp" width="771" height="515" loading="lazy" decoding="async" alt="Sơ đồ mỏ than hầm lò: giếng, đường xuống lò, các tầng và lò khai thác theo mạch than"><figcaption>Sơ đồ một mỏ than hầm lò: giếng, đường lò đi xuống, các tầng và lò khai thác chạy theo mạch than.</figcaption></figure><div class="jobs">
 <article class="job">
-  <img src="/assets/vinacomin-tho-lo-ha-lam-giao-ca.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+  <img src="/assets/tu-van/nghe-khai-thac.webp" alt="Thợ lò vận hành thiết bị khai thác trong lò" width="960" height="540" loading="lazy" decoding="async">
   <div class="job__body">
     <p class="job__tag"><span class="dot"></span>Đang tuyển · Khai thác</p>
     <h3>Kỹ thuật khai thác mỏ hầm lò</h3>
@@ -69,7 +69,7 @@
   </div>
 </article>
 <article class="job">
-  <img src="/assets/vinacomin-hoc-vien-quang-hanh-ao-xanh-doi-mu.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+  <img src="/assets/tu-van/nghe-xay-dung.webp" alt="Thợ lò lắp vì chống và lưới thép gia cố đường lò" width="960" height="540" loading="lazy" decoding="async">
   <div class="job__body">
     <p class="job__tag"><span class="dot"></span>Đang tuyển · Xây dựng</p>
     <h3>Kỹ thuật xây dựng mỏ hầm lò</h3>
@@ -83,7 +83,7 @@
   </div>
 </article>
 <article class="job">
-  <img src="/assets/vinacomin-tho-lo-guong-sang-mu-bao-ho.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+  <img src="/assets/tu-van/nghe-co-dien.webp" alt="Thợ cơ điện sửa chữa thiết bị điện trong xưởng" width="960" height="540" loading="lazy" decoding="async">
   <div class="job__body">
     <p class="job__tag"><span class="dot"></span>Đang tuyển · Cơ điện</p>
     <h3>Kỹ thuật cơ điện mỏ hầm lò</h3>
@@ -357,7 +357,7 @@ window.mineVideos=[["Y5skQm8A1ho",7,"Cao Bằng","Thợ lò Dương Văn Lực (
     frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write';
     frame.allowFullscreen=true;
     const reel='https://www.facebook.com/reel/'+id+'/';
-    frame.src=facebook?'https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(reel)+'&show_text=false&autoplay=true':'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0';
+    const src=facebook?'https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(reel)+'&show_text=false&autoplay=true':'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0';
     const source=node('a','inline-video__source',facebook?'Mở trên Facebook ↗':'Mở trên YouTube ↗');
     source.href=facebook?reel:'https://www.youtube.com/watch?v='+id;
     source.target='_blank';source.rel='noopener noreferrer';
@@ -370,6 +370,7 @@ window.mineVideos=[["Y5skQm8A1ho",7,"Cao Bằng","Thợ lò Dương Văn Lực (
       items[rowEnd].after(mount);mount.append(panel);
     }
     else{b.hidden=true;b.after(panel);}
+    if(facebook){const fw=Math.max(220,Math.round(stage.getBoundingClientRect().width)||280);frame.src=src+'&width='+fw+'&height='+Math.round(fw*16/9);}else frame.src=src;
     b.setAttribute('aria-expanded','true');
     active={button:b,panel,slot,mount};
     close.focus({preventScroll:true});

@@ -85,3 +85,12 @@ footer{background:#08090d;border-top:1px solid var(--line)}
 .film:has(>.video-cover.portrait)>*{grid-column:2}
 .film:has(>.video-cover.portrait)>.video-cover,.film:has(>.video-cover.portrait)>.inline-video{grid-column:1;grid-row:1/-1;align-self:start}
 @media(max-width:720px){.film:has(>.video-cover.portrait){display:block}.film .video-cover.portrait{width:100%;max-width:420px;margin-inline:auto}}
+/* r13: khi bấm phát, khung video giữ đúng cỡ ảnh bìa (Facebook dọc 9:16, YouTube ngang 16:9) */
+.intro .proof{align-items:stretch}
+.intro .proof .auto-stage,.intro .proof .inline-video{width:100%}
+.inline-video--portrait .inline-video__frame{width:min(100%,420px,calc((100dvh - 130px)*9/16));aspect-ratio:9/16}
+.film>.inline-video--portrait{background:transparent;border:0}
+.film>.inline-video--portrait .inline-video__frame{width:min(100%,calc((100dvh - 130px)*9/16));border-radius:14px;overflow:hidden;background:#000}
+@media(max-width:720px){.inline-video--portrait .inline-video__frame{width:min(100%,420px,calc((100dvh - 130px)*9/16))}.film>.inline-video--portrait{width:100%;max-width:420px;margin-inline:auto}}
+/* r13: ảnh 3 nghề theo đúng tỉ lệ 16:10, không bị kéo cao rồi cắt phóng to */
+.job img{height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 40%}
