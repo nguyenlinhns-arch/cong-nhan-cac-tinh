@@ -1,8 +1,26 @@
-html[data-embedded-apply],html[data-embedded-apply] body{margin:0!important;padding:0!important;background:#202b24!important;color-scheme:dark}
+html[data-embedded-apply],html[data-embedded-apply] body{margin:0!important;padding:0!important;background:#12151c!important;color-scheme:dark}
 html[data-embedded-apply] body>:not(main),html[data-embedded-apply] main>:not(#dang-ky){display:none!important}
 html[data-embedded-apply] body main{margin:0!important;padding:0!important;width:100%!important}
 html[data-embedded-apply] main #dang-ky{width:100%!important;max-width:none!important;box-sizing:border-box;min-height:0!important;background:transparent!important;display:block!important;margin:0;padding:16px!important;border:0;scroll-margin:0;}
 html[data-embedded-apply] .job-apply__intro{display:none!important}
 html[data-embedded-apply] :is(.application-form,.application-result){margin:8px 0!important;}
-html[data-embedded-apply] :is(.application-form,.application-result){color-scheme:light;}
 @media(max-width:520px){html[data-embedded-apply] main #dang-ky{padding:10px!important}}
+
+/* Chỉ đổi giao diện khi biểu mẫu được nhúng cùng tên miền. */
+html[data-embedded-apply]{--apply-bg:#161a22;--apply-control:#10141b;--apply-text:#f5f6f8;--apply-muted:#b9c2cf;--apply-border:#566276;--apply-accent:#f6c855}
+html[data-embedded-apply] :is(.application-form,.application-result){color-scheme:dark;background:var(--apply-bg);color:var(--apply-text);border:1px solid #353c48;border-radius:14px;box-shadow:none}
+html[data-embedded-apply] :is(.form-grid label,.consent,.application-result__summary b){color:var(--apply-text)}
+html[data-embedded-apply] :is(.form-grid small,.application-result__summary span){color:var(--apply-muted)}
+html[data-embedded-apply] :is(.form-grid input,.form-grid select,.application-result textarea){background:var(--apply-control);color:var(--apply-text);border-color:var(--apply-border)}
+html[data-embedded-apply] .form-grid input::placeholder{color:#a0acbd;opacity:1}
+html[data-embedded-apply] :is(.form-grid input,.form-grid select,.application-result textarea,.consent input,.application-submit):focus-visible{outline:2px solid var(--apply-accent);outline-offset:2px}
+html[data-embedded-apply] .consent input{accent-color:var(--apply-accent)}
+html[data-embedded-apply] .consent a{color:#ffe098;text-decoration:underline}
+html[data-embedded-apply] .application-submit{background:var(--apply-accent);color:#15120b}
+html[data-embedded-apply] :is(.application-draft-note,.application-delivery,.application-result__summary,.application-nojs){background:#202c38;color:#dce6ef;border-color:#52738e}
+html[data-embedded-apply] :is(.application-draft-note strong,.application-result__summary strong,.application-nojs a){color:#c1e8d9}
+html[data-embedded-apply] :is(.application-delivery[data-state="error"],.application-result[data-eligibility="not_eligible"] .application-result__summary){background:#3a2329;color:#ffd1cc;border-color:#92535e}
+html[data-embedded-apply] :is(.application-delivery[data-state="fallback"],.application-result[data-eligibility="needs_review"] .application-result__summary){background:#382f21;color:#ffdf9f;border-color:#886b34}
+html[data-embedded-apply] .application-result__summary strong[data-status="not_eligible"]{color:#ffd1cc}
+html[data-embedded-apply] .application-result__summary strong[data-status="needs_review"]{color:#ffdf9f}
+html[data-embedded-apply] .form-error{background:#3a2329;color:#ffd1cc;border-color:#92535e}

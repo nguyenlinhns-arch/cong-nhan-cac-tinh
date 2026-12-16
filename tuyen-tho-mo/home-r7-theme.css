@@ -94,3 +94,27 @@ footer{background:#08090d;border-top:1px solid var(--line)}
 @media(max-width:720px){.inline-video--portrait .inline-video__frame{width:min(100%,420px,calc((100dvh - 130px)*9/16))}.film>.inline-video--portrait{width:100%;max-width:420px;margin-inline:auto}}
 /* r13: ảnh 3 nghề theo đúng tỉ lệ 16:10, không bị kéo cao rồi cắt phóng to */
 .job img{height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 40%}
+
+/* Liên hệ và biểu mẫu trên trang chủ. */
+.top-actions{display:flex;align-items:center;gap:14px;flex:none}
+.top-phone{display:inline-flex;align-items:center;min-height:44px;padding-inline:8px;white-space:nowrap;color:var(--gold);font-weight:800;font-variant-numeric:tabular-nums;text-decoration:none}
+.top-phone:hover{text-decoration:underline;text-underline-offset:4px}
+.quick-contact{display:none}
+#ho-so h2{font-size:clamp(23px,3.2vw,33px)}
+.official-application{border-color:var(--line);border-radius:18px;background:var(--next)}
+.official-application iframe{background:var(--next);color-scheme:dark}
+@media(min-width:721px) and (max-width:920px){.top-inner,.top nav{gap:12px}.top-actions{gap:6px}}
+@media(max-width:720px){
+ .top-phone{display:none}
+ body{padding-bottom:calc(72px + env(safe-area-inset-bottom, 0px))}
+ html{scroll-padding-bottom:calc(72px + env(safe-area-inset-bottom, 0px))}
+ .quick-contact{position:fixed;z-index:12;inset:auto 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:9px max(12px,env(safe-area-inset-right,0px)) calc(9px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:#0b0d12f7;border-top:1px solid #353c48}
+ .quick-contact a{min-width:0;min-height:48px;display:flex;align-items:center;justify-content:center;gap:4px;border:1px solid transparent;border-radius:12px;padding:6px;text-align:center;text-decoration:none;font-size:clamp(12px,3.5vw,15px);font-weight:800;line-height:1.2}
+ .quick-contact__call{background:var(--gold);color:#15120b}
+ .quick-contact__call span{white-space:nowrap;font-variant-numeric:tabular-nums}
+ .quick-contact__zalo{background:#2563eb;color:white}
+ .quick-contact a:focus-visible{outline-offset:2px}
+}
+
+/* Giữ ảnh nhà ăn cũ ở kích thước gốc nếu chưa có ảnh thay phù hợp. */
+.shift li:last-child{max-width:420px;width:100%}
