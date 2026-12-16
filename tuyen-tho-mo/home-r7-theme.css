@@ -118,3 +118,17 @@ footer{background:#08090d;border-top:1px solid var(--line)}
 
 /* Giữ ảnh nhà ăn cũ ở kích thước gốc nếu chưa có ảnh thay phù hợp. */
 .shift li:last-child{max-width:420px;width:100%}
+
+/* Facebook exposes its own single Play button; no site overlay covers it. */
+.fb-direct{margin:0;min-width:0;text-align:center}
+.fb-direct__frame{width:min(100%,340px,max(150px,calc((100svh - 142px)*9/16)));aspect-ratio:9/16;margin-inline:auto;overflow:hidden;border-radius:14px;background:#0b0d12}
+.fb-direct__frame iframe{display:block;width:100%;height:100%;border:0}
+.fb-direct__source{margin-top:7px}
+.fb-direct--hero{width:clamp(200px,25vw,284px);flex:none}
+.fb-direct--hero figcaption{margin-bottom:7px;color:#fff}
+.fb-direct--hero figcaption small{display:block;color:#e3e7e8}
+.film:has(>.fb-direct){display:grid;grid-template-columns:minmax(160px,280px) minmax(0,1fr);column-gap:18px;align-content:start}
+.film:has(>.fb-direct)>*{grid-column:2}
+.film:has(>.fb-direct)>.fb-direct{grid-column:1;grid-row:1/span 6;align-self:start}
+@media(max-width:900px){.film:has(>.fb-direct){display:block}}
+@media(max-width:720px){.hero-inner{flex-direction:column}.fb-direct--hero{width:100%;margin-top:8px}}
