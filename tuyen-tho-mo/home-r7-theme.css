@@ -132,3 +132,12 @@ footer{background:#08090d;border-top:1px solid var(--line)}
 .film:has(>.fb-direct)>.fb-direct{grid-column:1;grid-row:1/span 6;align-self:start}
 @media(max-width:900px){.film:has(>.fb-direct){display:block}}
 @media(max-width:720px){.hero-inner{flex-direction:column}.fb-direct--hero{width:100%;margin-top:8px}}
+/* Video cho 3 nghề: ảnh nghề thành nút phát, khung 16:9 như video ngang */
+.job .job__video{aspect-ratio:16/9;border-radius:12px;max-height:none}
+.job .job__video img{aspect-ratio:auto;width:100%;height:100%;max-height:none;object-fit:cover;object-position:50% 35%;border-radius:0}
+.job>.inline-video{border-radius:12px}
+/* Mô tả công việc ngắn trong thẻ nghề */
+.job__duties-title{margin:12px 0 4px;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--gold)}
+.job__duties{margin:0 0 14px;padding-left:18px;font-size:14px;line-height:1.45;color:var(--mute)}
+.job__duties li{margin:3px 0}
+.job__duties li::marker{color:var(--gold)}
